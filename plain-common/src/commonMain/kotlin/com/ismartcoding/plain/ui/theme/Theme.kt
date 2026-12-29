@@ -10,17 +10,37 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.CompositionLocalProvider
 
 @Composable
-fun AppTheme(useDarkTheme: Boolean, amoledDarkTheme: Boolean = false, content: @Composable () -> Unit) {
+fun AppTheme(
+    useDarkTheme: Boolean,
+    amoledDarkTheme: Boolean = false,
+    dynamicColor: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    val dynamic = if (dynamicColor) rememberDynamicColorScheme(useDarkTheme) else null
+    val base = dynamic ?: when {
+        !useDarkTheme -> LightColors
+        amoledDarkTheme -> AmoledColors
+        else -> DarkColors
+    }
+    // AMOLED keeps a true-black background even when Material You supplies the
+    // accents: override only the ramp bottoms, leaving the dynamic containers
+    // lifted so cards stay visible (same intent as the AmoledColors branch).
+    val scheme = if (dynamic != null && useDarkTheme && amoledDarkTheme) {
+        base.copy(
+            background = Color.Black,
+            surface = Color.Black,
+            surfaceDim = Color.Black,
+        )
+    } else {
+        base
+    }
     CompositionLocalProvider(
         LocalDarkTheme provides useDarkTheme,
         LocalAmoledDarkTheme provides amoledDarkTheme,
+        LocalDynamicColor provides dynamic != null,
     ) {
         MaterialTheme(
-            colorScheme = when {
-                !useDarkTheme -> LightColors
-                amoledDarkTheme -> AmoledColors
-                else -> DarkColors
-            },
+            colorScheme = scheme,
             typography = ContentTypography,
             shapes = Shapes,
             content = content,
@@ -54,7 +74,9 @@ val ColorScheme.filledButtonContent: Color
 
 val ColorScheme.backgroundNormal: Color
     @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) Color(0xFF1C1B1F) else Color(0xFFFFFBFE)
+    // Fork divergence: derive from the active scheme so page backgrounds follow
+    // Material You dynamic color and the AMOLED background override.
+    get() = this.background
 
 val ColorScheme.cardBackgroundNormal: Color
     @Composable @ReadOnlyComposable

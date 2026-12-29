@@ -14,8 +14,10 @@ import com.ismartcoding.plain.ui.chat.PeerViewModel
 import com.ismartcoding.plain.ui.media.extensions.collectAsStateValue
 import com.ismartcoding.plain.ui.navigation.Main
 import com.ismartcoding.plain.ui.pomodoro.PomodoroViewModel
+import com.ismartcoding.plain.platform.dynamicColorEnabledFlow
 import com.ismartcoding.plain.ui.theme.AppTheme
 import com.ismartcoding.plain.ui.theme.DarkTheme
+import com.ismartcoding.plain.ui.theme.isDynamicColorAvailable
 
 @Composable
 fun AppContent(
@@ -32,6 +34,7 @@ fun AppContent(
     AppTheme(
         useDarkTheme = DarkTheme.isDarkTheme(Prefs.darkTheme.collectAsStateValue()),
         amoledDarkTheme = Prefs.amoledDarkTheme.collectAsStateValue(),
+        dynamicColor = dynamicColorEnabledFlow.collectAsStateValue() && isDynamicColorAvailable(),
     ) {
         Main(
             navControllerState, onLaunched, audioQueueVM, pomodoroVM, peerVM, channelVM,
