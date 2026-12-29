@@ -10,8 +10,11 @@ permissions:
 
 jobs:
   play:
-    if: ${{ (github.event_name == 'release' && !github.event.release.prerelease)
-      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') }}
+    # Fork gating: this fork ships through GitHub Releases only. Without the
+    # opt-in variable a published fork release must not fail on missing Play
+    # service-account secrets.
+    if: ${{ vars.ENABLE_PLAY_PUBLISH == 'true' && ((github.event_name == 'release' && !github.event.release.prerelease)
+      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) }}
     concurrency:
       group: android-play-internal
       cancel-in-progress: false

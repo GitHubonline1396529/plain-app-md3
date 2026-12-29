@@ -48,8 +48,11 @@ internal actual fun createRustStartupConfig(): RustStartupConfig {
         supportedAbis = Build.SUPPORTED_ABIS.toList(),
         updateSource = if (buildChannel == AppChannelType.GITHUB.name) {
             StartupUpdateSource(
-                url = "https://api.github.com/repos/plainhub/plain-app/releases/latest",
-                pageUrl = "https://github.com/plainhub/plain-app/releases/latest",
+                // Fork divergence: point at this fork's own releases, not
+                // upstream's. Upstream APKs are signed with a different key
+                // and cannot install over this build.
+                url = "https://api.github.com/repos/GitHubonline1396529/plain-app-md3/releases/latest",
+                pageUrl = "https://github.com/GitHubonline1396529/plain-app-md3/releases/latest",
                 assets = listOf(
                     StartupUpdateAssetRule(
                         requiredAbis = listOf("arm64-v8a", "x86_64", "riscv64"),

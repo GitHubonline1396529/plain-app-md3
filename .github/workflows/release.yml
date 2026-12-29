@@ -1,236 +1,301 @@
 name: Release
 
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
-      version:
-        description: Android release version (MAJOR.MINOR.PATCH); blank uses the version in Gradle
+      changelog_base:
+        description: 'Base ref for the changelog (default: previous fork release tag)'
+        required: false
         type: string
-      prepared_sha:
-        description: Version commit SHA, set by the release workflow
-        type: string
-      verify_only:
-        description: Build and verify APKs without uploading to R2, scanning, drafting a release, or publishing to Play
+      skip_play:
+        description: 'Force-skip the Play Store job for this run'
+        required: false
         type: boolean
         default: false
-      draft_only:
-        description: Create a GitHub draft and sync verified installers to R2 without uploading to Play
-        type: boolean
-        default: false
+
+# A release pins one tag and one draft. Without this, two dispatches racing
+# each other would fight over the same tag and the same release body.
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 permissions:
   contents: read   # jobs that need more declare it at job level
 
-concurrency:
-  group: ${{ github.event_name == 'release' && 'android-release-writeback' || 'android-release' }}
-  cancel-in-progress: false
-
 jobs:
-  prepare:
-    if: ${{ github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      actions: write
-    outputs:
-      build: ${{ steps.version.outputs.build }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: ${{ !inputs.verify_only }}
-        with:
-          fetch-depth: 0
-
-      - name: Prepare Android release version
-        id: version
-        if: ${{ !inputs.verify_only }}
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_VERSION: ${{ inputs.version }}
-          PREPARED_SHA: ${{ inputs.prepared_sha }}
-          DRAFT_ONLY: ${{ inputs.draft_only }}
-        run: |
-          test "$GITHUB_REF" = refs/heads/main
-          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          if [[ -n "$PREPARED_SHA" && "$PREPARED_SHA" != "$GITHUB_SHA" ]]; then
-            echo "main no longer points to the prepared release commit." >&2
-            exit 1
-          fi
-
-          version=$(python3 - <<'PY'
-          import os
-          import re
-          import subprocess
-          from pathlib import Path
-
-          path = Path("app/build.gradle.kts")
-          text = path.read_text()
-          dotted = r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}"
-          name_line = rf'(?m)^        versionName = "({dotted})"$'
-          code_line = r"(?m)^        val vCode = ([0-9]+)$"
-
-          def number(version):
-              return tuple(map(int, version.split(".")))
-
-          name, = re.findall(name_line, text)
-          code, = map(int, re.findall(code_line, text))
-          target = os.environ["RELEASE_VERSION"] or name
-          tags = subprocess.check_output(["git", "tag", "--merged", "HEAD"], text=True).splitlines()
-          previous = max((tag[1:] for tag in tags if re.fullmatch("v" + dotted, tag)), key=number)
-          if not re.fullmatch(dotted, target) or number(target) <= number(previous) or number(target) < number(name):
-              raise SystemExit(f"Choose a release version newer than v{previous} without lowering {name}.")
-          old_text = subprocess.check_output(["git", "show", f"v{previous}:{path}"], text=True)
-          old_code, = map(int, re.findall(code_line, old_text))
-          if code > old_code and (target == name or name == previous):
-              next_code = code
-          else:
-              next_code = max(code, old_code) + 3
-          updated = re.sub(name_line, f'        versionName = "{target}"', text)
-          updated = re.sub(code_line, f"        val vCode = {next_code}", updated)
-          if updated != text:
-              if os.environ["PREPARED_SHA"]:
-                  raise SystemExit("The prepared release commit does not contain the expected version.")
-              path.write_text(updated)
-          print(target)
-          PY
-          )
-
-          if git diff --quiet -- app/build.gradle.kts; then
-            echo 'build=true' >> "$GITHUB_OUTPUT"
-          else
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add -- app/build.gradle.kts
-            git commit -m "build: prepare Android $version release"
-            git push origin HEAD:refs/heads/main
-            # Build from the committed version so provenance identifies the actual source.
-            gh workflow run release.yml --ref main -f "version=$version" \
-              -f "draft_only=$DRAFT_ONLY" -f "prepared_sha=$(git rev-parse HEAD)"
-          fi
-
-  persist-published-version:
-    if: ${{ github.event_name == 'release' }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: main
-          fetch-depth: 0
-      - name: Write published Android version to main
-        shell: bash
-        env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: |
-          if [[ ! "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
-            echo "Invalid Android release tag: $RELEASE_TAG" >&2
-            exit 1
-          fi
-          git merge-base --is-ancestor "${GITHUB_SHA}" HEAD
-          python3 - <<'PY'
-          import os
-          import re
-          import subprocess
-          from pathlib import Path
-
-          path = Path("app/build.gradle.kts")
-          text = path.read_text()
-          published = subprocess.check_output(["git", "show", f'{os.environ["GITHUB_SHA"]}:{path}'], text=True)
-          name_line = r'(?m)^        versionName = "([0-9]+\.[0-9]+\.[0-9]+)"$'
-          code_line = r"(?m)^        val vCode = ([0-9]+)$"
-          name, = re.findall(name_line, text)
-          code, = map(int, re.findall(code_line, text))
-          released_name, = re.findall(name_line, published)
-          released_code, = map(int, re.findall(code_line, published))
-          if f"v{released_name}" != os.environ["RELEASE_TAG"]:
-              raise SystemExit("The published tag and Android version do not match.")
-          if tuple(map(int, released_name.split("."))) >= tuple(map(int, name.split("."))) and released_code > code:
-              text = re.sub(name_line, f'        versionName = "{released_name}"', text)
-              path.write_text(re.sub(code_line, f"        val vCode = {released_code}", text))
-          PY
-          if ! git diff --quiet -- app/build.gradle.kts; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add -- app/build.gradle.kts
-            git commit -m "build: record published Android ${RELEASE_TAG#v} version"
-            git push origin HEAD:refs/heads/main
-          fi
-
+  # Builds the two GitHub-release APKs, hashes them for provenance, uploads
+  # the shared artifact and pushes the recommended APK to Cloudflare R2.
+  # Runs in parallel with the play job on a separate runner.
   apk:
-    needs: prepare
-    if: ${{ inputs.verify_only || needs.prepare.outputs.build == 'true' }}
-    uses: ./.github/workflows/build-apk-release.yml
+    name: Build APKs (GitHub release)
+    runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write
-      attestations: write
-    secrets:
-      RELEASE_SIGNING_PRIVATE_KEY: ${{ secrets.RELEASE_SIGNING_PRIVATE_KEY }}
+    env:
       ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-      KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+    outputs:
+      version_name: ${{ steps.meta.outputs.version_name }}
+      hashes: ${{ steps.hashes.outputs.hashes }}
+    steps:
+      - uses: actions/checkout@v4
 
-  release:
-    if: ${{ !inputs.verify_only }}
+      - name: Set version name
+        id: meta
+        run: |
+          VER=$(grep versionName ./app/build.gradle.kts | awk -F '"' '{print $2}')
+          echo "version_name=$VER" >> $GITHUB_OUTPUT
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+          cache: 'gradle'
+
+      - run: chmod +x ./gradlew
+
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install --no-self-update
+          rustc -vV
+          cargo -V
+
+      - name: Restore keystore
+        run: echo "${{ secrets.KEYSTORE_B64 }}" | base64 --decode > ./app/release.jks
+
+      - name: Build APKs (arm64-v8a + armeabi-v7a)
+        run: bash build-apk.sh
+
+      - name: Save mapping.txt (githubRelease)
+        run: cp app/build/outputs/mapping/githubRelease/mapping.txt mapping-github-release.txt
+
+      - name: Compute SHA-256 hashes
+        id: hashes
+        run: |
+          VERSION="${{ steps.meta.outputs.version_name }}"
+          echo "hashes=$(sha256sum \
+            "PlainApp-${VERSION}-64bit-Recommended.apk" \
+            "PlainApp-${VERSION}-Old-32bit.apk" \
+            | base64 -w0)" >> $GITHUB_OUTPUT
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-artifacts
+          path: |
+            PlainApp-${{ steps.meta.outputs.version_name }}-64bit-Recommended.apk
+            PlainApp-${{ steps.meta.outputs.version_name }}-Old-32bit.apk
+            mapping-github-release.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      # R2 must not block the GitHub release, so failures here are non-fatal
+      # (same semantics as when this was a standalone job).
+      - name: Validate R2 configuration
+        continue-on-error: true
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT_URL: ${{ vars.R2_ENDPOINT_URL }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          missing=0
+          for name in R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_ENDPOINT_URL R2_BUCKET; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing R2 configuration: ${name}"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Upload Recommended APK to Cloudflare R2
+        continue-on-error: true
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL_S3: ${{ vars.R2_ENDPOINT_URL }}
+          AWS_DEFAULT_REGION: auto
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_PREFIX: ${{ vars.R2_PREFIX }}
+          VERSION: ${{ steps.meta.outputs.version_name }}
+        run: |
+          set -euo pipefail
+          file="PlainApp-${VERSION}-64bit-Recommended.apk"
+          dest="s3://${R2_BUCKET}/${R2_PREFIX}"
+          [[ "$dest" != */ ]] && dest="${dest}/"
+          aws --version
+          aws s3 cp "$file" "$dest" --cache-control "public, max-age=31536000, immutable"
+
+  # Builds the googleRelease AAB and uploads it straight to the Play Store
+  # internal track. The AAB is Play-Store-only: it never becomes a GitHub
+  # release asset. Runs in parallel with the apk job on a separate runner.
+  #
+  # This fork distributes through GitHub Releases only, so the job is opt-in:
+  # set the repository variable ENABLE_PLAY_PUBLISH=true to turn it on. Leaving
+  # it off means no Play service-account secret is needed to cut a release.
+  play:
+    name: Build AAB and publish to Play Store
+    if: ${{ vars.ENABLE_PLAY_PUBLISH == 'true' && inputs.skip_play != true }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      PLAY_STORE_CONFIG_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+          cache: 'gradle'
+
+      - run: chmod +x ./gradlew
+
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install --no-self-update
+          rustc -vV
+          cargo -V
+
+      - name: Restore keystore
+        run: echo "${{ secrets.KEYSTORE_B64 }}" | base64 --decode > ./app/release.jks
+
+      # build-aab.sh patches the manifest (strips Play-restricted permissions),
+      # builds the AAB, and writes play-config.json for the publisher.
+      - name: Build AAB and publish to Play Store
+        run: bash build-aab.sh && ./gradlew publishGoogleReleaseBundle
+
+      # Kept as an internal artifact only (for Play Console deobfuscation);
+      # it is not attached to the GitHub release.
+      - name: Save mapping.txt (googleRelease)
+        run: cp app/build/outputs/mapping/googleRelease/mapping.txt mapping-google-release.txt
+
+      - name: Upload Play mapping artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mapping-google-release
+          path: mapping-google-release.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  # SLSA Level 3 provenance covers the two release APKs.
+  provenance:
     needs: apk
+    permissions:
+      actions: read
+      id-token: write
+      contents: write
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
+    with:
+      base64-subjects: ${{ needs.apk.outputs.hashes }}
+      upload-assets: false
+
+  # Creates the draft release as soon as provenance is done — it does NOT
+  # wait for the VirusTotal scans, which append their table afterwards.
+  release:
+    needs: [apk, provenance]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      # Full history plus tags: the changelog range is resolved from the
+      # previous fork release tag.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
         with:
           name: release-artifacts
 
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/download-artifact@v4
         with:
-          name: release-provenance
+          name: ${{ needs.provenance.outputs.provenance-name }}
 
-      - name: Create GitHub Release draft
-        shell: bash
+      # Resolves what to diff against, in priority order:
+      #   1. the changelog_base input, when given
+      #   2. the previous fork release tag (fork versions carry an -md3.N suffix)
+      #   3. the 40 commits before HEAD, for a first release
+      - name: Resolve changelog base
+        id: base
         env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.apk.outputs.version_name }}
+          INPUT_BASE: ${{ inputs.changelog_base }}
         run: |
-          tag="v$VERSION"
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Release $tag already exists." >&2
-            exit 1
+          set -euo pipefail
+          if [ -n "${INPUT_BASE:-}" ]; then
+            base="$INPUT_BASE"
+          else
+            base=$(git tag --list 'v*-md3.*' --sort=-v:refname | head -1 || true)
           fi
-          refs=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/$tag" "refs/tags/$tag^{}")
-          if [[ -z "$refs" ]]; then
-            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$tag" -f "sha=$GITHUB_SHA"
-          elif [[ "$(printf '%s\n' "$refs" | sort -k2 | tail -n1 | cut -f1)" != "$GITHUB_SHA" ]]; then
-            echo "Tag $tag points to a different commit." >&2
-            exit 1
+          if [ -z "${base:-}" ]; then
+            base=$(git rev-list --max-count=40 HEAD | tail -1)
+            echo "No previous fork release tag found; falling back to the last 40 commits (${base:0:9})."
           fi
+          echo "Changelog range: ${base}..HEAD"
+          echo "base=$base" >> $GITHUB_OUTPUT
+
+      - name: Generate changelog
+        env:
+          VERSION: ${{ needs.apk.outputs.version_name }}
+          BASE: ${{ steps.base.outputs.base }}
+        run: |
+          set -euo pipefail
+          short=$(git rev-parse --short "$BASE" 2>/dev/null || echo "$BASE")
           {
-            cat <<'NOTES'
-          ## What's Changed
-
-          ## Security
-
-          ### Build provenance
-          Download an installer and `release-provenance.jsonl` and verify with the GitHub CLI:
-          ```sh
-          NOTES
-            printf '%s\n' "gh attestation verify PlainApp-$VERSION-64bit-Recommended.apk \\" \
-              "  --repo $GITHUB_REPOSITORY \\" \
-              "  --signer-workflow $GITHUB_REPOSITORY/.github/workflows/build-apk-release.yml \\" \
-              "  --source-digest $GITHUB_SHA --signer-digest $GITHUB_SHA \\" \
-              "  --bundle release-provenance.jsonl"
-            cat <<'NOTES'
-          ```
-
-          > VirusTotal scans are running; the results table is appended here automatically. <!-- VT-PENDING -->
-          NOTES
+            echo '## What'"'"'s Changed'
+            echo
+            if git rev-parse --verify --quiet "$BASE^{commit}" >/dev/null; then
+              # The range holds both merged-in upstream commits and this fork's
+              # own work, and git cannot reliably tell them apart after the
+              # fact — so the heading stays neutral rather than claiming an
+              # attribution it might get wrong.
+              echo "### Changes since \`$short\`"
+              echo
+              git log --no-merges --pretty=format:'- %s (%h)' "$BASE..HEAD" \
+                | grep -v -iE '^- (chore|ci|build web|style:|test:|docs:)' \
+                | head -200 || true
+              echo
+              echo '### About this fork'
+              echo
+              echo 'Builds of [`plainhub/plain-app`](https://github.com/plainhub/plain-app)'
+              echo 'with one change: Material You dynamic color on Android 12+, toggleable in'
+              echo '*Settings → Dark theme*. Everything else is inherited from upstream.'
+            else
+              echo "Could not resolve changelog base \`$BASE\`; showing the last 40 commits."
+              echo
+              git log --no-merges --pretty=format:'- %s (%h)' -40 HEAD
+            fi
+            echo
+            echo '## Security'
+            echo
+            echo '### SLSA Provenance (Level 3)'
+            echo 'The `.intoto.jsonl` file is a signed SLSA provenance document covering the release APKs.'
+            echo 'Verify with [slsa-verifier](https://github.com/slsa-framework/slsa-verifier):'
+            echo '```sh'
+            echo "slsa-verifier verify-artifact PlainApp-${VERSION}-64bit-Recommended.apk \\"
+            echo "  --provenance-path ${{ needs.provenance.outputs.provenance-name }} \\"
+            echo "  --source-uri github.com/\${{ github.repository }}"
+            echo '```'
+            echo
+            echo '> VirusTotal scans are running; the results table is appended here automatically. <!-- VT-PENDING -->'
           } > release-notes.md
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
-            --title "Release $VERSION" --notes-file release-notes.md -- \
-            "PlainApp-$VERSION-64bit-Recommended.apk" "PlainApp-$VERSION-Old-32bit.apk" \
-            release-provenance.jsonl release-manifest.txt release-manifest.sig mapping-github-release.txt
+          cat release-notes.md
+
+      - name: Create GitHub Release
+        uses: ncipollo/release-action@v1
+        with:
+          tag: v${{ needs.apk.outputs.version_name }}
+          name: Release ${{ needs.apk.outputs.version_name }}
+          # Input is bodyFile, not bodyPath. An unrecognised input only warns,
+          # so a typo here silently produces an empty release body.
+          bodyFile: release-notes.md
+          draft: true
+          prerelease: false
+          artifacts: "PlainApp-${{ needs.apk.outputs.version_name }}-64bit-Recommended.apk,PlainApp-${{ needs.apk.outputs.version_name }}-Old-32bit.apk,${{ needs.provenance.outputs.provenance-name }},mapping-github-release.txt"
 
   # Scans both release APKs concurrently and appends the VirusTotal table to
   # the release body once done. The AAB is not scanned: it is only
@@ -242,7 +307,7 @@ jobs:
     permissions:
       contents: write   # edits the release body to append the scan table
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/download-artifact@v4
         with:
           name: release-artifacts
 
@@ -311,8 +376,10 @@ jobs:
 
       - name: Append scan results to the release
         env:
-          GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # This job has no checkout, so gh cannot infer the repo from a git
+          # remote and fails with "not a git repository". Name it explicitly.
+          GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.apk.outputs.version_name }}
         run: |
           gh release view "v${VERSION}" --json body -q .body > body.md
@@ -328,39 +395,3 @@ jobs:
             echo "| \`PlainApp-${VERSION}-Old-32bit.apk\` | ${{ steps.scan.outputs.armv7_status }} | [View Report](${{ steps.scan.outputs.armv7_report }}) |"
           } > new-body.md
           gh release edit "v${VERSION}" --notes-file new-body.md
-
-  r2-upload:
-    name: Upload verified installers to Cloudflare R2
-    if: ${{ github.event_name == 'workflow_dispatch' && !inputs.verify_only }}
-    needs: apk
-    runs-on: ubuntu-latest
-    permissions: {}
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: release-artifacts
-
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: release-provenance
-
-      - name: Upload verified installers to R2
-        shell: bash
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          AWS_ENDPOINT_URL_S3: ${{ vars.R2_ENDPOINT_URL }}
-          AWS_DEFAULT_REGION: auto
-          R2_BUCKET: ${{ vars.R2_BUCKET }}
-          R2_PREFIX: ${{ vars.R2_PREFIX }}
-          VERSION: ${{ needs.apk.outputs.version_name }}
-        run: |
-          : "${AWS_ACCESS_KEY_ID:?Configure R2_ACCESS_KEY_ID}"
-          : "${AWS_SECRET_ACCESS_KEY:?Configure R2_SECRET_ACCESS_KEY}"
-          : "${AWS_ENDPOINT_URL_S3:?Configure R2_ENDPOINT_URL}"
-          : "${R2_BUCKET:?Configure R2_BUCKET}"
-          dest="s3://$R2_BUCKET/${R2_PREFIX:+${R2_PREFIX%/}/}"
-          aws s3 cp "PlainApp-$VERSION-64bit-Recommended.apk" "$dest" --cache-control "public, max-age=31536000, immutable"
-          for file in release-manifest.txt release-manifest.sig; do
-            aws s3 cp "$file" "${dest}v$VERSION/" --cache-control "public, max-age=31536000, immutable"
-          done
