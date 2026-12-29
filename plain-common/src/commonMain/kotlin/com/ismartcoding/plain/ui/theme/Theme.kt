@@ -37,7 +37,7 @@ fun AppTheme(
     CompositionLocalProvider(
         LocalDarkTheme provides useDarkTheme,
         LocalAmoledDarkTheme provides amoledDarkTheme,
-        LocalDynamicColor provides dynamic != null,
+        LocalDynamicColor provides (dynamic != null),
     ) {
         MaterialTheme(
             colorScheme = scheme,
