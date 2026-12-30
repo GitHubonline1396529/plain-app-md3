@@ -1,11 +1,11 @@
 # Merge driver for this fork.
 #
-# Rationale: upstream rewrites README.md constantly (~68 of its last 400
-# commits) and this fork replaces it wholesale. Without a driver, every
+# Rationale: upstream rewrites its README files constantly (~68 of its last 400
+# commits) and this fork replaces them wholesale. Without a driver, every
 # `git merge upstream/main` lands in a README conflict that has to be resolved
-# by hand. This makes git keep the fork's copy and silently drop upstream's
-# changes to that one file — which is the intent, since the fork's README
-# already points at the upstream README as the source of truth.
+# by hand. This makes git keep the fork's copies and silently drop upstream's
+# changes to those files — which is the intent, since the fork's READMEs
+# already point at the upstream README as the source of truth.
 #
 # `merge=ours` is NOT a built-in driver: naming it here does nothing on its
 # own. The driver has to be declared, which lives in .git/config and therefore
@@ -14,9 +14,10 @@
 #     git config merge.ours.driver true
 #     ./scripts/sync-upstream.ps1        # does it for you, idempotently
 #
-# Without the config line this file is inert and README.md conflicts as usual.
+# Without the config line this file is inert and the READMEs conflict as usual.
 #
 # To see what upstream changed in it:  git log upstream/main -- README.md
 # To take upstream's version instead:  git checkout upstream/main -- README.md
 
 README.md	merge=ours
+README.zh-CN.md	merge=ours
