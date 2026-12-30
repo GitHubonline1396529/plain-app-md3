@@ -60,8 +60,6 @@
     <string name="style">शैली</string>
     <string name="use_device_language">डिवाइस भाषा का उपयोग करें</string>
     <string name="amoled_dark_theme">AMOLED डार्क थीम</string>
-    <string name="dynamic_color">डायनैमिक रंग</string>
-    <string name="dynamic_color_desc">अपने वॉलपेपर के रंगों का उपयोग करें (Material You)। केवल Android 12+।</string>
     <string name="pdf_follow_dark_theme">PDF डार्क थीम का पालन करें</string>
     <string name="pdf_follow_dark_theme_desc">वर्तमान डार्क थीम को PDF पेजों पर लागू करें। बंद करने पर PDFs अपने मूल रंगों में दिखेंगे।</string>
     <string name="customize_features">सुविधाएँ कस्टमाइज़ करें</string>

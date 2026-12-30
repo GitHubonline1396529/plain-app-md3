@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.ismartcoding.plain.ui.theme.grey
 
 @Composable
 fun <T> PRangeDots(
@@ -32,7 +31,7 @@ fun <T> PRangeDots(
     ) {
         items.forEach { item ->
             val on = item == selected
-            val color = if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.grey
+            val color = if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
             Box(
                 modifier = Modifier
                     .height(DOT_TOUCH_HEIGHT)

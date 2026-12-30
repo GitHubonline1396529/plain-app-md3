@@ -13,8 +13,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import com.ismartcoding.plain.ui.theme.green
-import com.ismartcoding.plain.ui.theme.onGreen
+import com.ismartcoding.plain.ui.theme.success
+import com.ismartcoding.plain.ui.theme.onSuccess
 import org.jetbrains.compose.resources.painterResource
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.arrow_right as ui_drawable_arrow_right
@@ -34,15 +34,15 @@ fun ScanCodeTag(
         modifier = modifier
             .size(TagSize)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.green)
-            .border(2.dp, MaterialTheme.colorScheme.onGreen, CircleShape)
+            .background(MaterialTheme.colorScheme.success)
+            .border(2.dp, MaterialTheme.colorScheme.onSuccess, CircleShape)
             .clickable { onPick() },
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             painter = painterResource(UiRes.drawable.ui_drawable_arrow_right),
             contentDescription = (index + 1).toString(),
-            tint = MaterialTheme.colorScheme.onGreen,
+            tint = MaterialTheme.colorScheme.onSuccess,
             modifier = Modifier.size(TagIconSize),
         )
     }

@@ -7,10 +7,7 @@ import androidx.compose.runtime.Composable
  * Material You dynamic color scheme sourced from the system wallpaper.
  *
  * Returns null when the platform cannot provide one (iOS, or Android < 12),
- * so callers fall back to the fixed brand schemes.
+ * so callers fall back to the stock Material 3 baseline scheme.
  */
 @Composable
 expect fun rememberDynamicColorScheme(useDarkTheme: Boolean): ColorScheme?
-
-/** True when the platform supports Material You dynamic color. */
-expect fun isDynamicColorAvailable(): Boolean

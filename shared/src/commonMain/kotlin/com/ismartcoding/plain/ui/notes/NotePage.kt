@@ -67,7 +67,6 @@ import com.ismartcoding.plain.ui.notes.NoteViewModel
 import com.ismartcoding.plain.ui.tags.TagsViewModel
 import com.ismartcoding.plain.ui.tags.SelectTagsDialog
 import com.ismartcoding.plain.ui.theme.PlainTheme
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.markdown as ui_drawable_markdown
 import com.ismartcoding.plain.ui.resources.redo as ui_drawable_redo

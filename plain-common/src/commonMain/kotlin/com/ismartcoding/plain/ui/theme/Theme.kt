@@ -2,42 +2,23 @@ package com.ismartcoding.plain.ui.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.ProvidableCompositionLocal
-import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.graphics.Color
 
 @Composable
 fun AppTheme(
     useDarkTheme: Boolean,
     amoledDarkTheme: Boolean = false,
-    dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val dynamic = if (dynamicColor) rememberDynamicColorScheme(useDarkTheme) else null
-    val base = dynamic ?: when {
-        !useDarkTheme -> LightColors
-        amoledDarkTheme -> AmoledColors
-        else -> DarkColors
-    }
-    // AMOLED keeps a true-black background even when Material You supplies the
-    // accents: override only the ramp bottoms, leaving the dynamic containers
-    // lifted so cards stay visible (same intent as the AmoledColors branch).
-    val scheme = if (dynamic != null && useDarkTheme && amoledDarkTheme) {
-        base.copy(
-            background = Color.Black,
-            surface = Color.Black,
-            surfaceDim = Color.Black,
-        )
-    } else {
-        base
-    }
+    val dynamic = rememberDynamicColorScheme(useDarkTheme)
+    val scheme = resolveColorScheme(useDarkTheme, amoledDarkTheme, dynamic)
     CompositionLocalProvider(
         LocalDarkTheme provides useDarkTheme,
-        LocalAmoledDarkTheme provides amoledDarkTheme,
-        LocalDynamicColor provides (dynamic != null),
     ) {
         MaterialTheme(
             colorScheme = scheme,
@@ -48,114 +29,75 @@ fun AppTheme(
     }
 }
 
-val BrandPrimary = Color(0xFF4F5F9E)
-
-val ColorScheme.green: Color
-    @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) Color(0xFF81C784) else Color(0xFF43A047)
-
-val ColorScheme.grey: Color
-    @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) Color(0xFF636366) else Color(0xFF8E8E93)
-
-val ColorScheme.yellow: Color
-    @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) Color(0xFFFFD60A) else Color(0xFFFFCC00)
-
-val ColorScheme.orange: Color
-    @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) Color(0xFFFF9F0A) else Color(0xFFFF9500)
-
-val LocalFloatingHostColor: ProvidableCompositionLocal<Color?> = staticCompositionLocalOf { null }
-
-val ColorScheme.filledButtonContent: Color
-    @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) this.onSurface else Color(0xFFFFFFFF)
-
-val ColorScheme.backgroundNormal: Color
-    @Composable @ReadOnlyComposable
-    // Fork divergence: derive from the active scheme so page backgrounds follow
-    // Material You dynamic color and the AMOLED background override.
-    get() = this.background
-
-val ColorScheme.cardBackgroundNormal: Color
-    @Composable @ReadOnlyComposable
-    get() {
-        val base = this.surfaceContainerLow
-        val host = LocalFloatingHostColor.current
-        return if (host == base) this.surfaceContainerHighest else base
-    }
-
-val ColorScheme.dialogSheetBackground: Color
-    @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) this.surfaceContainerLow else this.surface
-
-val ColorScheme.cardBackgroundActive: Color
-    @Composable @ReadOnlyComposable
-    get() {
-        val base = this.surfaceContainerHighest
-        val host = LocalFloatingHostColor.current
-        return if (host == this.surfaceContainerLow) this.surfaceBright else base
-    }
-
-val ColorScheme.circleBackground: Color
-    @Composable @ReadOnlyComposable
-    get() {
-        val base = if (LocalDarkTheme.current) Color(0xFF2C2C2E) else Color(0xFFFFFFFF)
-        val host = LocalFloatingHostColor.current
-        return if (host == base) this.surfaceBright else base
-    }
-
-val ColorScheme.greenDot: Color
-    @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) Color(0xFF66BB6A) else Color(0xFF4CAF50)
-
-val ColorScheme.greenText: Color
-    @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) Color(0xFFA5D6A7) else Color(0xFF2E7D32)
-
-val ColorScheme.greenPill: Color
-    @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) Color(0x4D1B5E20) else Color(0xFFE8F5E9)
-
-val ColorScheme.primaryPill: Color
-    @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) {
-        Color(0x33B8C4FF)
+internal fun resolveColorScheme(
+    useDarkTheme: Boolean,
+    amoledDarkTheme: Boolean,
+    dynamic: ColorScheme? = null,
+): ColorScheme {
+    val base = dynamic ?: if (useDarkTheme) darkColorScheme() else lightColorScheme()
+    // AMOLED keeps a true-black background even when Material You supplies the
+    // accents: override only the ramp bottoms, leaving the containers lifted
+    // so cards stay visible.
+    return if (useDarkTheme && amoledDarkTheme) {
+        base.copy(
+            background = Color.Black,
+            surface = Color.Black,
+            surfaceDim = Color.Black,
+        )
     } else {
-        Color(0xFFDDE2F9)
+        base
     }
+}
 
-val ColorScheme.waveInactiveColor: Color
+private val LightSuccess = Color(0xFF2E7D32)
+private val DarkSuccess = Color(0xFFA5D6A7)
+private val LightOnSuccess = Color(0xFFFFFFFF)
+private val DarkOnSuccess = Color(0xFF0B3D16)
+private val LightSuccessContainer = Color(0xFFC8E6C9)
+private val DarkSuccessContainer = Color(0xFF1B5E20)
+private val LightOnSuccessContainer = Color(0xFF0B3D16)
+private val DarkOnSuccessContainer = Color(0xFFC8E6C9)
+private val LightWarning = Color(0xFF8A4F00)
+private val DarkWarning = Color(0xFFFFB95C)
+private val LightWarningContainer = Color(0xFFFFDCBE)
+private val DarkWarningContainer = Color(0xFF5C3D00)
+private val LightOnWarningContainer = Color(0xFF2E1500)
+private val DarkOnWarningContainer = Color(0xFFFFDCBE)
+
+// Material 3 has no success or warning roles. Keep only these two semantic
+// extensions fixed; every other UI color comes from the active ColorScheme.
+val ColorScheme.success: Color
     @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) Color(0xFF48484A) else Color(0xFFE5E5EA)
+    get() = if (LocalDarkTheme.current) DarkSuccess else LightSuccess
 
-val ColorScheme.badgeBorderColor: Color
+val ColorScheme.onSuccess: Color
     @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) Color(0xFF1C1C1E) else Color(0xFFFFFFFF)
+    get() = if (LocalDarkTheme.current) DarkOnSuccess else LightOnSuccess
 
-val ColorScheme.searchHighlight: Color
+val ColorScheme.successContainer: Color
     @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) Color(0xFF5A512E) else Color(0xFFFFF1B8)
+    get() = if (LocalDarkTheme.current) DarkSuccessContainer else LightSuccessContainer
 
+val ColorScheme.onSuccessContainer: Color
+    @Composable @ReadOnlyComposable
+    get() = if (LocalDarkTheme.current) DarkOnSuccessContainer else LightOnSuccessContainer
+
+val ColorScheme.warning: Color
+    @Composable @ReadOnlyComposable
+    get() = if (LocalDarkTheme.current) DarkWarning else LightWarning
+
+val ColorScheme.warningContainer: Color
+    @Composable @ReadOnlyComposable
+    get() = if (LocalDarkTheme.current) DarkWarningContainer else LightWarningContainer
+
+val ColorScheme.onWarningContainer: Color
+    @Composable @ReadOnlyComposable
+    get() = if (LocalDarkTheme.current) DarkOnWarningContainer else LightOnWarningContainer
+
+// Content-level scrims used over media thumbnails and camera previews. These are
+// intentionally fixed overlay masks rather than theme surface roles.
 @Composable
 fun ColorScheme.lightMask(): Color = Color.White.copy(alpha = 0.4f)
 
 @Composable
 fun ColorScheme.darkMask(alpha: Float = 0.4f): Color = Color.Black.copy(alpha = alpha)
-
-val ColorScheme.onGreen: Color
-    @Composable @ReadOnlyComposable
-    get() = if (LocalDarkTheme.current) Color(0xFF153A24) else Color.White
-
-val ColorScheme.warning: Color
-    @Composable @ReadOnlyComposable
-    get() = orange
-
-val ColorScheme.warningContainer: Color
-    @Composable @ReadOnlyComposable
-    get() = orange.copy(alpha = 0.15f)
-
-val ColorScheme.onWarningContainer: Color
-    @Composable @ReadOnlyComposable
-    get() = onSurface

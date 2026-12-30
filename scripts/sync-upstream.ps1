@@ -210,9 +210,9 @@ try {
         Write-Host '  git commit'
         Write-Host '  git push origin main'
         Write-Host ''
-        Write-Host 'The fork feature worth re-checking after every merge is the dynamic'
-        Write-Host 'colour bridge: plain-common/**/ui/theme/DynamicColor.*, ui/theme/Theme.kt,'
-        Write-Host 'and shared/**/platform/DynamicColorPreference.*.'
+        Write-Host 'The fork feature worth re-checking after every merge is the MD3-only'
+        Write-Host 'theme: plain-common/**/ui/theme/Theme.kt and DynamicColor.*.'
+        Write-Host 'Confirm ColorSchemes.kt stays deleted and no custom palette returns.'
         return
     }
 

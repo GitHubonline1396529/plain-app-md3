@@ -27,8 +27,7 @@ import com.ismartcoding.plain.ui.base.PDropdownMenuItem
 import com.ismartcoding.plain.ui.components.DialogHelper
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.key_rounded
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
-import com.ismartcoding.plain.ui.theme.greenDot
+import com.ismartcoding.plain.ui.theme.success
 
 @Composable
 internal fun PeerIconWithStatus(
@@ -37,7 +36,7 @@ internal fun PeerIconWithStatus(
     fullControl: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme
-    val surface = colors.cardBackgroundNormal
+    val surface = colors.surfaceContainerLow
     val ring = Modifier.drawBehind {
         drawCircle(surface, radius = size.minDimension / 2 + 2.dp.toPx())
     }
@@ -77,7 +76,7 @@ internal fun PeerIconWithStatus(
                     .align(Alignment.BottomEnd)
                     .offset(x = 4.dp, y = 4.dp)
                     .then(ring)
-                    .background(colors.greenDot, CircleShape),
+                    .background(colors.success, CircleShape),
             )
         }
     }

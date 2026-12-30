@@ -21,7 +21,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
-import com.ismartcoding.plain.ui.theme.badgeBorderColor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,7 +50,7 @@ fun PIconButton(
                         modifier = Modifier
                             .size(12.dp)
                             .offset(x = 4.dp, y = (-6).dp)
-                            .background(MaterialTheme.colorScheme.badgeBorderColor, shape = CircleShape),
+                            .background(MaterialTheme.colorScheme.surface, shape = CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Box(

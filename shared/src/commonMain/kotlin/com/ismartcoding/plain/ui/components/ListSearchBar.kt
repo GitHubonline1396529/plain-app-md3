@@ -25,7 +25,6 @@ import org.jetbrains.compose.resources.stringResource
 import com.ismartcoding.plain.IData
 import com.ismartcoding.plain.ui.state.ISearchableViewModel
 import com.ismartcoding.plain.ui.state.exitSearchMode
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.arrow_left as ui_drawable_arrow_left
 
@@ -100,7 +99,7 @@ fun <T : IData> ListSearchBar(
             },
             expanded = expanded,
             onExpandedChange = onExpandedChange,
-            colors = SearchBarDefaults.colors(containerColor = MaterialTheme.colorScheme.cardBackgroundNormal),
+            colors = SearchBarDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         ) {
         }
     }

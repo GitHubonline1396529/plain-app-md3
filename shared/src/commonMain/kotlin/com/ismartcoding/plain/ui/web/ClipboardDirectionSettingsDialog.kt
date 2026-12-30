@@ -25,7 +25,6 @@ import com.ismartcoding.plain.ui.base.PDropdownMenu
 import com.ismartcoding.plain.ui.base.PDropdownMenuItem
 import com.ismartcoding.plain.ui.base.PListItem
 import com.ismartcoding.plain.ui.base.PTextButton
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -48,7 +47,6 @@ internal fun ClipboardDirectionSettingsDialog(onDismiss: () -> Unit) {
         }
     }
     AlertDialog(
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         onDismissRequest = { if (!saving) onDismiss() },
         title = { Text(stringResource(Res.string.clipboard_sync)) },
         text = {

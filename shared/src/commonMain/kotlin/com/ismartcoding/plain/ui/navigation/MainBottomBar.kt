@@ -1,13 +1,10 @@
 package com.ismartcoding.plain.ui.navigation
 
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.ismartcoding.plain.ui.theme.primaryPill
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -17,14 +14,7 @@ fun MainBottomBar(
     onTabSelected: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val itemColors = NavigationBarItemDefaults.colors(
-        selectedIconColor = MaterialTheme.colorScheme.primary,
-        indicatorColor = MaterialTheme.colorScheme.primaryPill,
-    )
-    NavigationBar(
-        modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.background,
-    ) {
+    NavigationBar(modifier = modifier) {
         mainNavItems.forEach { item ->
             NavigationBarItem(
                 selected = selectedIndex == item.index,
@@ -35,7 +25,6 @@ fun MainBottomBar(
                         contentDescription = stringResource(item.label),
                     )
                 },
-                colors = itemColors,
             )
         }
     }

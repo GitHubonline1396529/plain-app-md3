@@ -22,7 +22,6 @@ import kotlinx.coroutines.CancellationException
 import com.ismartcoding.plain.ui.base.PFilledButton
 import com.ismartcoding.plain.ui.base.PTextButton
 import com.ismartcoding.plain.ui.base.VerticalSpace
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import com.ismartcoding.plain.ui.base.PListItem
 import kotlinx.coroutines.launch
 
@@ -60,7 +59,6 @@ fun PomodoroSettingsDialog(
     }
 
     AlertDialog(
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         onDismissRequest = onDismiss,
         title = { Text(text = stringResource(Res.string.settings), style = MaterialTheme.typography.titleLarge) },
         text = {

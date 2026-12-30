@@ -32,7 +32,6 @@ import com.ismartcoding.plain.lib.sendEvent
 import com.ismartcoding.plain.ui.platform.media.PickNoteMediaEffect
 import com.ismartcoding.plain.ui.base.PFilledButton
 import com.ismartcoding.plain.ui.base.VerticalSpace
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import com.ismartcoding.plain.rust.graphql.ContentSource
 import com.ismartcoding.plain.ui.navigation.LocalContentSource
 import com.ismartcoding.plain.platform.permissions.Permission
@@ -65,7 +64,6 @@ fun MdEditorInsertMediaDialog(
     PickNoteMediaEffect(mediaUrlState, importing)
 
     AlertDialog(
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         onDismissRequest = {
             mdEditorVM.insertMediaType.value = null
         },

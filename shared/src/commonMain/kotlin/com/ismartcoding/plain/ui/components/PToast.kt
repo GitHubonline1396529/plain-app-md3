@@ -1,7 +1,5 @@
 package com.ismartcoding.plain.ui.components
 
-import com.ismartcoding.plain.ui.media.extensions.collectAsStateValue
-
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -27,14 +25,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ismartcoding.plain.Prefs
-import com.ismartcoding.plain.ui.theme.DarkTheme
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.circle_alert as ui_drawable_circle_alert
 import com.ismartcoding.plain.ui.resources.circle_check as ui_drawable_circle_check
@@ -57,6 +52,7 @@ fun PToast(
     onDismiss: () -> Unit = {}
 ) {
     val interactionSource = remember { MutableInteractionSource() }
+    val colors = MaterialTheme.colorScheme
 
     Box(
         modifier = Modifier
@@ -82,7 +78,8 @@ fun PToast(
                     },
                 shape = RoundedCornerShape(10.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = if (DarkTheme.isDarkTheme(Prefs.darkTheme.collectAsStateValue())) Color(0xCC3A3A3C) else Color(0xCC1C1C1E)
+                    containerColor = colors.inverseSurface,
+                    contentColor = colors.inverseOnSurface,
                 ),
                 elevation = CardDefaults.cardElevation(
                     defaultElevation = 6.dp
@@ -103,14 +100,14 @@ fun PToast(
                     Icon(
                         painter = painterResource(iconRes),
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = colors.inverseOnSurface,
                         modifier = Modifier
                             .padding(end = 8.dp)
                             .size(20.dp)
                     )
                     Text(
                         text = message,
-                        color = Color.White,
+                        color = colors.inverseOnSurface,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Normal,
                         textAlign = TextAlign.Start,
@@ -119,7 +116,7 @@ fun PToast(
                     if (actionLabel != null) {
                         Text(
                             text = actionLabel,
-                            color = MaterialTheme.colorScheme.inversePrimary,
+                            color = colors.inversePrimary,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier

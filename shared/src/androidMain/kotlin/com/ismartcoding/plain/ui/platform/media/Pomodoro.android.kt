@@ -12,16 +12,15 @@ import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.MediaPlayer
 import android.net.Uri
-import androidx.compose.ui.graphics.toArgb
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.ismartcoding.plain.Constants
 import com.ismartcoding.plain.MainActivity
 import com.ismartcoding.plain.appContext
 import com.ismartcoding.plain.ui.platform.notifications.NotificationHelper
+import com.ismartcoding.plain.ui.platform.notifications.notificationAccentColor
 import com.ismartcoding.plain.lib.coMain
 import com.ismartcoding.plain.lib.logcat.LogCat
-import com.ismartcoding.plain.ui.theme.BrandPrimary
 import com.ismartcoding.plain.ui.pomodoro.POMODORO_SAMPLE_RATE
 import com.ismartcoding.plain.ui.pomodoro.pomodoroCompletionSamples
 import kotlinx.coroutines.CancellableContinuation
@@ -53,7 +52,7 @@ internal actual suspend fun postPomodoroNotification(title: String, message: Str
     val notificationId = NotificationHelper.generateId()
     val notification = NotificationCompat.Builder(context, Constants.NOTIFICATION_CHANNEL_ID)
         .setSmallIcon(appResourceDrawable("notification"))
-        .setColor(BrandPrimary.toArgb())
+        .setColor(notificationAccentColor(context))
         .setContentTitle(title)
         .setContentText(message)
         .setPriority(NotificationCompat.PRIORITY_HIGH)

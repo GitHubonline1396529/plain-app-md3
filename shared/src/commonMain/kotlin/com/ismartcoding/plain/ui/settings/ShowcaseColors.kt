@@ -25,19 +25,15 @@ import com.ismartcoding.plain.ui.theme.*
 @Composable
 fun ShowcaseColors() {
     val cs = MaterialTheme.colorScheme
-    PSectionTitle("Custom Colors (All Used)")
+    PSectionTitle("Semantic Colors (Material 3 Extensions)")
     ColorGrid(
         listOf(
-            "green" to cs.green, "grey" to cs.grey,
-            "yellow" to cs.yellow, "orange" to cs.orange,
-            "backgroundNormal" to cs.backgroundNormal,
-            "cardBackgroundNormal" to cs.cardBackgroundNormal,
-            "cardBackgroundActive" to cs.cardBackgroundActive,
-            "circleBackground" to cs.circleBackground,
-            "waveInactiveColor" to cs.waveInactiveColor,
-            "badgeBorderColor" to cs.badgeBorderColor,
-            "lightMask" to cs.lightMask(),
-            "darkMask" to cs.darkMask(),
+            "success" to cs.success, "onSuccess" to cs.onSuccess,
+            "successContainer" to cs.successContainer,
+            "onSuccessContainer" to cs.onSuccessContainer,
+            "warning" to cs.warning,
+            "warningContainer" to cs.warningContainer,
+            "onWarningContainer" to cs.onWarningContainer,
         ),
     )
     VerticalSpace(8.dp)

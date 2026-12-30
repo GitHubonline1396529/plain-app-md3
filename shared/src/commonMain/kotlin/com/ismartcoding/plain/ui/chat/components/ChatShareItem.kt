@@ -34,7 +34,6 @@ import com.ismartcoding.plain.ui.navigation.Routing
 import com.ismartcoding.plain.ui.navigation.navigateSharedFolder
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.folders as ui_drawable_folders
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -61,7 +60,7 @@ fun ChatShareItem(
         Modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.small)
-            .background(MaterialTheme.colorScheme.cardBackgroundNormal)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .combinedClickable(
                 onClick = {
                     if (isSelectMode) {

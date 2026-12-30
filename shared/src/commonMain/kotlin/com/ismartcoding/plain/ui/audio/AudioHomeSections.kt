@@ -30,7 +30,6 @@ import com.ismartcoding.plain.ui.components.PIconButton
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.plus
 import com.ismartcoding.plain.ui.theme.PlainTheme
-import com.ismartcoding.plain.ui.theme.backgroundNormal
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -51,7 +50,7 @@ internal fun AudioHomeTabs(
 ) {
     val isPlaylists = selected == AudioHomeTab.PLAYLISTS
     Row(
-        modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.backgroundNormal)
+        modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)
             .padding(horizontal = PlainTheme.PAGE_HORIZONTAL_MARGIN, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

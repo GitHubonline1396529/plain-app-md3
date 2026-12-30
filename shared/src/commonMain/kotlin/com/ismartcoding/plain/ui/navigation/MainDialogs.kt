@@ -40,7 +40,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.ismartcoding.plain.ui.components.ButtonSize
 import com.ismartcoding.plain.ui.components.PToast
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 
 @Composable
 fun MainDialogs() {
@@ -63,7 +62,6 @@ fun MainDialogs() {
 
     if (resourceDownload != null) {
         AlertDialog(
-            containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
             onDismissRequest = resourceDownload.cancel,
             title = { Text(stringResource(Res.string.download)) },
             text = {
@@ -98,7 +96,6 @@ fun MainDialogs() {
     }
     confirmation?.let {
         AlertDialog(
-            containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
             onDismissRequest = { DialogHelper.confirmation.value = null },
             title = {
                 if (it.title.isNotEmpty()) {

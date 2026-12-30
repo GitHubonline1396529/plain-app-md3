@@ -52,10 +52,8 @@ import com.ismartcoding.plain.ui.feeds.FeedClusterEntryRow
 import com.ismartcoding.plain.ui.feeds.FeedListRow
 import com.ismartcoding.plain.ui.files.components.FileListItem
 import com.ismartcoding.plain.ui.theme.PlainTheme
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 import com.ismartcoding.plain.ui.theme.listItemSubtitle
 import com.ismartcoding.plain.ui.theme.listItemTitle
-import com.ismartcoding.plain.ui.theme.searchHighlight
 
 /** Dispatches a hit to the list item component of its source domain; falls back to the generic row. */
 @Composable
@@ -218,7 +216,8 @@ fun GlobalSearchHitRow(
     onOpen: (GlobalSearchHit) -> Unit,
     thumb: @Composable () -> Unit,
 ) {
-    val highlight = MaterialTheme.colorScheme.searchHighlight
+    val highlight = MaterialTheme.colorScheme.tertiaryContainer
+    val highlightContent = MaterialTheme.colorScheme.onTertiaryContainer
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -236,7 +235,7 @@ fun GlobalSearchHitRow(
         ) {
             if (hit.snippet.isEmpty()) {
                 Text(
-                    text = remember(hit.key, query) { highlightQuery(hit.title, query, highlight) },
+                    text = remember(hit.key, query, highlight, highlightContent) { highlightQuery(hit.title, query, highlight, highlightContent) },
                     style = MaterialTheme.typography.listItemTitle(),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -253,7 +252,7 @@ fun GlobalSearchHitRow(
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = remember(hit.key, query) { highlightQuery(hit.title, query, highlight) },
+                        text = remember(hit.key, query, highlight, highlightContent) { highlightQuery(hit.title, query, highlight, highlightContent) },
                         style = MaterialTheme.typography.listItemTitle(),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -271,7 +270,7 @@ fun GlobalSearchHitRow(
                 }
                 VerticalSpace(2.dp)
                 Text(
-                    text = remember(hit.key + "s", query) { highlightQuery(hit.snippet, query, highlight) },
+                    text = remember(hit.key + "s", query, highlight, highlightContent) { highlightQuery(hit.snippet, query, highlight, highlightContent) },
                     style = MaterialTheme.typography.listItemSubtitle(),
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -287,7 +286,7 @@ private fun GlobalSearchThumb(hit: GlobalSearchHit) {
         modifier = Modifier
             .size(40.dp)
             .clip(if (hit.roundThumb) CircleShape else RoundedCornerShape(8.dp))
-            .background(MaterialTheme.colorScheme.cardBackgroundNormal),
+            .background(MaterialTheme.colorScheme.surfaceContainerLow),
         contentAlignment = Alignment.Center,
     ) {
         PIcon(icon = painterResource(iconRes), contentDescription = null, tint = MaterialTheme.colorScheme.primary)

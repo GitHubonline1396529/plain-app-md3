@@ -36,7 +36,7 @@ import com.ismartcoding.plain.ui.feeds.FeedsViewModel
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.check as ui_drawable_check
 import com.ismartcoding.plain.ui.resources.rss as ui_drawable_rss
-import com.ismartcoding.plain.ui.theme.green
+import com.ismartcoding.plain.ui.theme.success
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -133,21 +133,21 @@ private fun DiscoveryBanner(count: Int, modifier: Modifier = Modifier) {
             modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 8.dp)
-                .background(MaterialTheme.colorScheme.green.copy(alpha = 0.12f), MaterialTheme.shapes.small)
+                .background(MaterialTheme.colorScheme.success.copy(alpha = 0.12f), MaterialTheme.shapes.small)
                 .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             painter = painterResource(UiRes.drawable.ui_drawable_check),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.green,
+            tint = MaterialTheme.colorScheme.success,
             modifier = Modifier.size(16.dp),
         )
         HorizontalSpace(dp = 8.dp)
         Text(
             stringResource(Res.string.subscribed_n_syncing, count),
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.green,
+            color = MaterialTheme.colorScheme.success,
         )
     }
 }

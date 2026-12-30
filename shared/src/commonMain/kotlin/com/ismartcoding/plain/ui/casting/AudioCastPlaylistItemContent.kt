@@ -30,7 +30,6 @@ import com.ismartcoding.plain.ui.components.PIconButton
 import com.ismartcoding.plain.ui.base.VerticalSpace
 import com.ismartcoding.plain.ui.components.reorderable.ReorderableCollectionItemScope
 import com.ismartcoding.plain.ui.components.PulsatingWave
-import com.ismartcoding.plain.ui.theme.circleBackground
 import com.ismartcoding.plain.ui.theme.listItemSubtitle
 import com.ismartcoding.plain.ui.theme.listItemTitle
 import com.ismartcoding.plain.ui.resources.Res as UiRes
@@ -56,7 +55,7 @@ internal fun ReorderableCollectionItemScope.AudioCastPlaylistItemContent(
 
     Row(modifier = Modifier.fillMaxWidth().listItemPadding(12.dp, 12.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(modifier = Modifier.size(36.dp).clip(CircleShape)
-            .background(if (isPlaying) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.circleBackground)
+            .background(if (isPlaying) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest)
             .draggableHandle(), contentAlignment = Alignment.Center) {
             when {
                 isLoading -> PCircularProgressIndicator(modifier = Modifier.size(20.dp), color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp)

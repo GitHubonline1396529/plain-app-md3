@@ -43,7 +43,6 @@ import com.ismartcoding.plain.ui.chat.VChat
 import com.ismartcoding.plain.ui.state.enterSelectMode
 import com.ismartcoding.plain.ui.state.select
 import com.ismartcoding.plain.ui.navigation.navigateChatText
-import com.ismartcoding.plain.ui.theme.cardBackgroundActive
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
@@ -71,7 +70,7 @@ fun ChatListItem(
         Row(
             Modifier
                 .height(IntrinsicSize.Min)
-                .background(if (selected) MaterialTheme.colorScheme.cardBackgroundActive else Color.Unspecified)
+                .background(if (selected) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Unspecified)
         ) {
             if (m.fromId == "me") {
                 Box(

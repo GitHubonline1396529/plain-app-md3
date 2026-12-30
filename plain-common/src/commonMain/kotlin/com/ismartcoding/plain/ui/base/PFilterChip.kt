@@ -6,7 +6,6 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 
 @Composable
 fun PFilterChip(
@@ -28,7 +27,7 @@ fun PFilterChip(
         colors = FilterChipDefaults.filterChipColors().copy(
             selectedContainerColor = MaterialTheme.colorScheme.primary,
             selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-            containerColor = MaterialTheme.colorScheme.cardBackgroundNormal,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
             labelColor = MaterialTheme.colorScheme.onSurface,
         ),
         border = null,

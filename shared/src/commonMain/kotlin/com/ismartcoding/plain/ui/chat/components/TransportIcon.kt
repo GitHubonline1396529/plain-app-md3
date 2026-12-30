@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.size
 import com.ismartcoding.plain.features.chat.peer.transport.PeerTransportType
 import com.ismartcoding.plain.i18n.*
-import com.ismartcoding.plain.ui.theme.greenText
+import com.ismartcoding.plain.ui.theme.success
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import com.ismartcoding.plain.ui.resources.Res as UiRes
@@ -74,7 +74,7 @@ fun TransportIcon(transportType: PeerTransportType, modifier: Modifier = Modifie
     Icon(
         painter = painterResource(style.icon),
         contentDescription = transportType.name,
-        tint = MaterialTheme.colorScheme.greenText,
+        tint = MaterialTheme.colorScheme.success,
         modifier = modifier
             .size(18.dp)
             .scale(scale.value)

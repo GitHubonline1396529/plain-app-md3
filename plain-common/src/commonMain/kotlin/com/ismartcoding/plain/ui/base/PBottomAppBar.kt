@@ -6,7 +6,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 
 @Composable
 fun PBottomAppBar(
@@ -16,7 +15,7 @@ fun PBottomAppBar(
     BottomAppBar(
         modifier = modifier,
         tonalElevation = 2.dp,
-        containerColor = MaterialTheme.colorScheme.cardBackgroundNormal,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         content = content
     )
 }

@@ -101,7 +101,7 @@ fun PomodoroPage(
                         repeat(displayCount) { index ->
                             Text(
                                 text = "\ud83c\udf45", fontSize = 24.sp,
-                                color = if (index < completedCount) Color.Unspecified else Color.Gray.copy(alpha = 0.3f),
+                                color = if (index < completedCount) Color.Unspecified else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                                 modifier = Modifier.padding(horizontal = 4.dp)
                             )
                         }

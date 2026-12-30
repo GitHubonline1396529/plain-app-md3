@@ -11,16 +11,17 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.RemoteInput
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.toArgb
 import com.ismartcoding.plain.lib.extensions.notificationManager
 import com.ismartcoding.plain.lib.extensions.hasPermission
 import com.ismartcoding.plain.platform.isSPlus
 import com.ismartcoding.plain.platform.isTPlus
-import com.ismartcoding.plain.ui.theme.BrandPrimary
 import com.ismartcoding.plain.Constants
 import com.ismartcoding.plain.app.AppIntents
 import com.ismartcoding.plain.app.IntentExtras
@@ -37,6 +38,19 @@ private val mainActivityClass: Class<*> by lazy {
 
 private fun notificationDrawableId(): Int {
     return appContext.resources.getIdentifier("notification", "drawable", appContext.packageName)
+}
+
+private val fallbackNotificationAccent: Int by lazy {
+    lightColorScheme().primary.toArgb()
+}
+
+internal fun notificationAccentColor(context: Context): Int {
+    if (isSPlus()) {
+        val night = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+        return context.getColor(if (night) android.R.color.system_accent1_200 else android.R.color.system_accent1_600)
+    }
+    return fallbackNotificationAccent
 }
 
 object NotificationHelper {
@@ -131,7 +145,7 @@ object NotificationHelper {
 
         val notification = NotificationCompat.Builder(context, Constants.CHAT_NOTIFICATION_CHANNEL_ID)
             .setSmallIcon(notificationDrawableId())
-            .setColor(BrandPrimary.toArgb())
+            .setColor(notificationAccentColor(context))
             .setContentTitle(targetName)
             .setContentText(messageText)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -149,7 +163,7 @@ object NotificationHelper {
         ensureDefaultChannel()
         val notification = NotificationCompat.Builder(context, Constants.NOTIFICATION_CHANNEL_ID)
             .setSmallIcon(notificationDrawableId())
-            .setColor(BrandPrimary.toArgb())
+            .setColor(notificationAccentColor(context))
             .setContentTitle(title)
             .setContentText(description)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
@@ -167,7 +181,7 @@ object NotificationHelper {
     ): Notification {
         return NotificationCompat.Builder(context, Constants.NOTIFICATION_CHANNEL_ID).apply {
             setSmallIcon(notificationDrawableId())
-            setColor(BrandPrimary.toArgb())
+            setColor(notificationAccentColor(context))
             setContentTitle(title)
             setContentText(description)
             setVisibility(NotificationCompat.VISIBILITY_PUBLIC)

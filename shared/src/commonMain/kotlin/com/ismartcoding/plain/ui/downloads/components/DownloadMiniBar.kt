@@ -26,7 +26,7 @@ import com.ismartcoding.plain.i18n.Res
 import com.ismartcoding.plain.ui.resources.check as ui_drawable_check
 import com.ismartcoding.plain.ui.resources.download as ui_drawable_download
 import com.ismartcoding.plain.lib.extensions.formatBytes
-import com.ismartcoding.plain.ui.theme.green
+import com.ismartcoding.plain.ui.theme.success
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import com.ismartcoding.plain.ui.resources.Res as UiRes
@@ -53,7 +53,7 @@ fun DownloadMiniBar(
     val completed = task.status == DownloadStatus.COMPLETED
     val accent = when {
         failed -> MaterialTheme.colorScheme.error
-        completed -> MaterialTheme.colorScheme.green
+        completed -> MaterialTheme.colorScheme.success
         else -> MaterialTheme.colorScheme.primary
     }
     Surface(

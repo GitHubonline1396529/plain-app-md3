@@ -24,8 +24,6 @@ import com.ismartcoding.plain.ui.components.PSwitch
 import com.ismartcoding.plain.ui.base.HorizontalSpace
 import com.ismartcoding.plain.ui.base.PIcon
 import com.ismartcoding.plain.ui.components.reorderable.ReorderableCollectionItemScope
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
-import com.ismartcoding.plain.ui.theme.circleBackground
 import com.ismartcoding.plain.ui.theme.listItemTitle
 
 @Composable
@@ -40,7 +38,7 @@ internal fun ReorderableCollectionItemScope.EnabledFeatureCard(
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp),
         shape = MaterialTheme.shapes.small,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.cardBackgroundNormal),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Row(
             modifier = Modifier
@@ -52,7 +50,7 @@ internal fun ReorderableCollectionItemScope.EnabledFeatureCard(
                 modifier = Modifier
                     .size(36.dp)
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.circleBackground)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                     .draggableHandle(),
                 contentAlignment = Alignment.Center,
             ) {
@@ -92,7 +90,7 @@ internal fun DisabledFeatureCard(
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp),
         shape = MaterialTheme.shapes.small,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.cardBackgroundNormal),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Row(
             modifier = Modifier
@@ -104,7 +102,7 @@ internal fun DisabledFeatureCard(
                 modifier = Modifier
                     .size(36.dp)
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.circleBackground.copy(alpha = 0.5f)),
+                    .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.5f)),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(

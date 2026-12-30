@@ -31,7 +31,6 @@ import com.ismartcoding.plain.ui.components.ButtonSize
 import com.ismartcoding.plain.platform.system.formatDateTime
 import com.ismartcoding.plain.ui.base.PFilledButton
 import com.ismartcoding.plain.ui.base.VerticalSpace
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import kotlinx.coroutines.launch
 import kotlin.time.Instant
 import com.ismartcoding.plain.ui.resources.Res as UiRes
@@ -50,7 +49,6 @@ fun UpdateDialog(updateVM: UpdateViewModel) {
 
     if (updateVM.updateDialogVisible.value && newVersionPublishDate.isNotBlank()) {
         AlertDialog(
-            containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
             modifier = Modifier.heightIn(max = 400.dp),
             onDismissRequest = { updateVM.updateDialogVisible.value = false },
             icon = {

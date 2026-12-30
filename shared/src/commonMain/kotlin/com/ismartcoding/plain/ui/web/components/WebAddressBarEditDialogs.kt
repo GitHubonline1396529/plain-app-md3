@@ -29,7 +29,6 @@ import com.ismartcoding.plain.ui.components.RadioDialog
 import com.ismartcoding.plain.ui.components.RadioDialogOption
 import com.ismartcoding.plain.network.httpPorts
 import com.ismartcoding.plain.network.httpsPorts
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 
 @Composable
 fun MdnsAndPortEditDialog(
@@ -46,7 +45,6 @@ fun MdnsAndPortEditDialog(
 
     AlertDialog(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         onDismissRequest = onDismiss,
         title = { Text(text = stringResource(Res.string.edit)) },
         text = {

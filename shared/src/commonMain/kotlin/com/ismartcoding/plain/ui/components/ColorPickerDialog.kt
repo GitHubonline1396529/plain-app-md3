@@ -36,7 +36,6 @@ import com.ismartcoding.plain.ui.editor.colorpicker.ColorEnvelope
 import com.ismartcoding.plain.ui.editor.colorpicker.HsvColorPicker
 import com.ismartcoding.plain.ui.editor.colorpicker.rememberColorPickerController
 import com.ismartcoding.plain.ui.theme.safeHexToColor
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -49,7 +48,6 @@ fun ColorPickerDialog(
     val colorPickerController = rememberColorPickerController()
     var customColorValue by remember { mutableStateOf(initValue) }
     AlertDialog(
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         onDismissRequest = onDismiss,
         confirmButton = {
             PFilledButton(

@@ -45,7 +45,6 @@ import com.ismartcoding.plain.ui.base.PCircularProgressIndicator
 import com.ismartcoding.plain.ui.base.PFilledButton
 import com.ismartcoding.plain.ui.components.DialogHelper
 import com.ismartcoding.plain.ui.base.HorizontalSpace
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import com.ismartcoding.plain.ui.state.launchSafe
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -84,7 +83,6 @@ private fun DlnaCastRequestDialog() {
         pendingRequest.senderIp.ifEmpty { stringResource(Res.string.unknown) }
     }
     AlertDialog(
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         onDismissRequest = {},
         title = { Text(stringResource(Res.string.dlna_cast_request_title)) },
         text = {

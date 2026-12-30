@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <color name="canvas">#212529</color>
-    <color name="primary">#FEFEFE</color>
-    <color name="launcher_background">#FFFFFF</color>
-    <color name="scrollbar_primary">#0A84FF</color>
+    <color name="canvas">#1C1B1F</color>
+    <color name="primary">#D0BCFF</color>
+    <color name="launcher_background">#1C1B1F</color>
+    <color name="splash_icon">#D0BCFF</color>
+    <color name="scrollbar_primary">#D0BCFF</color>
 </resources>

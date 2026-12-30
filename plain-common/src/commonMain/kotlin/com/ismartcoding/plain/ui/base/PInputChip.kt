@@ -24,7 +24,6 @@ import androidx.compose.ui.unit.dp
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.close as ui_drawable_close
 import com.ismartcoding.plain.ui.resources.delete as ui_string_delete
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -76,7 +75,7 @@ fun PInputChip(
                 }
             } else null,
             colors = InputChipDefaults.inputChipColors().copy(
-                containerColor = MaterialTheme.colorScheme.cardBackgroundNormal,
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                 labelColor = MaterialTheme.colorScheme.onSurface,
             ),
             border = null,

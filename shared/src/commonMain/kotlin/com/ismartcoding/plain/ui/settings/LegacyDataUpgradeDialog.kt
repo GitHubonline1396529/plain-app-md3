@@ -18,7 +18,6 @@ import com.ismartcoding.plain.features.upgrade.LegacyDataUpgradeClient
 import com.ismartcoding.plain.i18n.*
 import com.ismartcoding.plain.ui.base.PFilledButton
 import com.ismartcoding.plain.ui.base.PTextButton
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -46,7 +45,6 @@ internal fun LegacyDataUpgradeDialog(onClose: () -> Unit) {
         }
     }
     AlertDialog(
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         onDismissRequest = {},
         properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
         title = { Text(stringResource(Res.string.legacy_data_upgrade)) },

@@ -58,7 +58,6 @@ import com.ismartcoding.plain.platform.media.audioPause
 import com.ismartcoding.plain.platform.media.audioPlay
 import com.ismartcoding.plain.ui.audio.AudioQueueViewModel
 import com.ismartcoding.plain.ui.audio.player.AudioPlayerPage
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 
@@ -134,7 +133,7 @@ internal fun FileListItemCard(
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp)
             .clip(MaterialTheme.shapes.extraSmall)
-            .background(if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.cardBackgroundNormal)
+            .background(if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow)
             .animateContentSize(animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing)),
         content = content,
     )

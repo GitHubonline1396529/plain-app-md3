@@ -23,7 +23,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ismartcoding.plain.lib.extensions.formatBytes
 import com.ismartcoding.plain.ui.base.VerticalSpace
-import com.ismartcoding.plain.ui.theme.cardBackgroundActive
 import com.ismartcoding.plain.ui.theme.listItemSubtitle
 import com.ismartcoding.plain.ui.theme.listItemTitle
 
@@ -40,7 +39,7 @@ fun MediaFolderGridItem(
             .fillMaxWidth()
             .padding(8.dp)
             .clip(MaterialTheme.shapes.medium)
-            .background(if (isSelected) MaterialTheme.colorScheme.cardBackgroundActive else Color.Transparent)
+            .background(if (isSelected) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Transparent)
             .clickable { onClick() }
     ) {
         Column(

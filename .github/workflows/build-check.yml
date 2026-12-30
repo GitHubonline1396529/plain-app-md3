@@ -33,8 +33,8 @@ jobs:
           cargo -V
 
       # Same verification command as the upstream codeql workflow: compile the
-      # app plus the shared Android target, which exercises the dynamic-color
-      # platform bridge in plain-common and the fork preference storage.
+      # app plus the shared Android target, which exercises the MD3-only theme
+      # and dynamic-color platform bridge in plain-common.
       - name: Compile
         run: ./gradlew :app:compileGithubDebugKotlin :shared:compileAndroidMain --no-daemon
 

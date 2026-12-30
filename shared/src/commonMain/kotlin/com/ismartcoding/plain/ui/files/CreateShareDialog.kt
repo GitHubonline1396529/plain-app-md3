@@ -59,7 +59,6 @@ import com.ismartcoding.plain.ui.web.components.WebAddressBarQrDialog
 import com.ismartcoding.plain.ui.components.DialogHelper
 import com.ismartcoding.plain.ui.chat.components.ForwardTargetDialog
 import com.ismartcoding.plain.ui.resources.close as ui_drawable_close
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -109,7 +108,6 @@ fun CreateShareDialog(
 
     if (share != null) {
         AlertDialog(
-            containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
             onDismissRequest = onDismiss,
             title = { Text(stringResource(Res.string.share_created), style = MaterialTheme.typography.titleLarge) },
             text = {
@@ -137,7 +135,6 @@ fun CreateShareDialog(
     }
 
     AlertDialog(
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.create_share_link), style = MaterialTheme.typography.titleLarge) },
         text = {

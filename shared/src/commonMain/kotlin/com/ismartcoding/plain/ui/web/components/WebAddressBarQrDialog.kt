@@ -20,7 +20,6 @@ import androidx.compose.ui.graphics.FilterQuality
 import com.ismartcoding.plain.ui.base.PTextButton
 import com.ismartcoding.plain.ui.components.ButtonSize
 import com.ismartcoding.plain.lib.extensions.toBreakableUrl
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 
 @Composable
 fun WebAddressBarQrDialog(
@@ -30,7 +29,6 @@ fun WebAddressBarQrDialog(
 ) {
     val qrCode = remember(url) { generateQrCode(url, 300, 300) }
     AlertDialog(
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         onDismissRequest = onClose,
         confirmButton = {
             PTextButton(text = stringResource(Res.string.close), buttonSize = ButtonSize.MEDIUM, onClick = onClose)

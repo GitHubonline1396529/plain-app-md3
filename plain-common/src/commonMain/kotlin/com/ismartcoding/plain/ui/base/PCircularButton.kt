@@ -15,7 +15,6 @@ import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 
 @Composable
 fun PCircularButton(
@@ -33,7 +32,7 @@ fun PCircularButton(
             onClick = onClick,
             modifier = Modifier.size(120.dp),
             colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = MaterialTheme.colorScheme.cardBackgroundNormal,
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                 contentColor = MaterialTheme.colorScheme.primary
             )
         ) {

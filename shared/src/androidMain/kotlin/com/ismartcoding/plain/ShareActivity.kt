@@ -19,9 +19,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.lifecycleScope
 import com.ismartcoding.plain.features.chat.sendPickedAttachments
 import com.ismartcoding.plain.features.chat.data.ChatTarget
-import com.ismartcoding.plain.platform.dynamicColorEnabledFlow
 import com.ismartcoding.plain.ui.theme.DarkTheme
-import com.ismartcoding.plain.ui.theme.isDynamicColorAvailable
 import com.ismartcoding.plain.features.notes.NotesClient
 import com.ismartcoding.plain.features.files.FilesClient
 import com.ismartcoding.plain.platform.files.saveFileToDownloads
@@ -65,7 +63,6 @@ class ShareActivity : ComponentActivity() {
             AppTheme(
                 useDarkTheme = DarkTheme.isDarkTheme(Prefs.darkTheme.collectAsStateValue()),
                 amoledDarkTheme = Prefs.amoledDarkTheme.collectAsStateValue(),
-                dynamicColor = dynamicColorEnabledFlow.collectAsStateValue() && isDynamicColorAvailable(),
             ) {
                 ShareSheet(
                     vm,

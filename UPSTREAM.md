@@ -71,8 +71,17 @@ check runtime behavior (see [What CI does not cover](#what-ci-does-not-cover)).
 
 ## Scope of this fork
 
-One feature: **Material You dynamic color** on Android 12+, toggleable in
-*Settings → Dark theme*, falling back to the original palette when off.
+**Material Design 3 / Material You only.** Material 3 is the sole theme: there is
+no dynamic-color/MD3 switch and no second hand-maintained brand palette.
+
+- Android 12+ always uses Material You wallpaper-based dynamic color.
+- Android 9–11, and the unshipped iOS sources, fall back to the stock Material 3
+  `lightColorScheme()` / `darkColorScheme()` baseline schemes.
+- Custom palette helpers and fork-only tokens that mapped to Material 3 roles
+  are removed; components use standard Material 3 roles and component defaults.
+- Material 3 has no `success` or `warning` roles, so only those two fixed
+  semantic color families remain as extensions; errors use the scheme `error`.
+- Dark theme and AMOLED dark theme (which keeps a true-black background) remain.
 
 Everything else is inherited from `v4.0.17`. Upstream's launch-shortcut
 release crash (`keep.xml` missing `shortcut_*`) is fixed in `v4.0.17`: the keep
@@ -86,21 +95,20 @@ neither built nor shipped; the fork publishes Android builds only.
 
 - Preferences are owned by the Rust core (`plain-core`) and exposed through
   `Prefs` / `PrefKeys`. `plain-core` rejects unknown preference keys, and it is
-  an external dependency this fork does not edit. The fork-only `dynamic_color`
-  value is therefore stored separately in Android `SharedPreferences`
-  (`plain_fork_prefs`) behind the `DynamicColorPreference` `expect`/`actual`
-  bridge; iOS is a stub.
+  an external dependency this fork does not edit. The MD3-only fork adds no
+  theme preference, so no separate preference bridge is needed.
 - The theme moved from `shared` to `plain-common`
-  (`plain-common/src/commonMain/.../ui/theme/Theme.kt`), so `DynamicColor` and
-  the Material You scheme also live there.
+  (`plain-common/src/commonMain/.../ui/theme/Theme.kt`), so `DynamicColor.*` and
+  the Material You scheme also live there. `Theme.kt` resolves the active
+  scheme, applies AMOLED black on the neutral ramp bottoms, and keeps only the
+  fixed `success`/`warning` semantic extensions. `ColorSchemes.kt` was deleted.
 - Update-check URLs live in
   `shared/src/androidMain/.../platform/system/SystemProperties.android.kt`
   (Rust `StartupUpdateSource`) and `shared/.../ui/home/UpdateBanner.kt`. Both
   point at this fork's own GitHub releases so users are never offered an
   upstream APK signed with a different key.
-- The `strings_settings.xml` files are localized for 18 locales; the fork adds
-  `dynamic_color` / `dynamic_color_desc` to **every** locale so the localized
-  resource policy stays complete.
+- The `strings_settings.xml` files are localized for 18 locales and stay
+  identical to upstream; the fork no longer adds dynamic-color labels.
 
 ## What CI does not cover
 
@@ -115,9 +123,9 @@ neither built nor shipped; the fork publishes Android builds only.
 
 ## The README merge driver
 
-`.gitattributes` declares `README.md merge=ours` so that upstream's constant
-README rewriting never produces a conflict. **`ours` is not a built-in git
-driver**, so that declaration does nothing until the driver is declared, and
+`.gitattributes` declares `merge=ours` on `README.md` and `README.zh-CN.md` so
+that upstream's constant README rewriting never produces a conflict. **`ours`
+is not a built-in git driver**, so that declaration does nothing until the driver is declared, and
 the declaration lives in `.git/config` where it cannot be committed:
 
 ```bash
@@ -138,7 +146,7 @@ conflict.
 |---|---|
 | `.github/workflows/build-check.yml` | fork-only CI gate (compile + F-Droid debug APK) |
 | `.github/workflows/play-internal.yml` | Play job gated behind `ENABLE_PLAY_PUBLISH` |
-| `.gitattributes` | forces `merge=ours` on `README.md` |
+| `.gitattributes` | forces `merge=ours` on `README.md` and `README.zh-CN.md` |
 | `.github/workflows/upstream-drift.yml` | drift check against the newest upstream tag |
 | `.github/workflows/release.yml` | fork release pipeline: builds APKs via `build-apk.sh`, SLSA provenance, draft release, auto-changelog, Play gated |
 | `UPSTREAM.md` | this file |
@@ -146,32 +154,33 @@ conflict.
 | `scripts/pre-release-check.ps1` | dry-run check of the signing path before a release |
 | `scripts/tests/test_android_release_version.py` | checks the fork version scheme and release workflow |
 | `README.md` | fork description; upstream's README is the source of truth |
+| `README.zh-CN.md` | synchronized Chinese fork description |
 | `.github/workflows/releases-to-discord.yml` | **deleted** — pointed at upstream's Discord |
 | `.github/workflows/ios-testflight.yml` | **deleted** — needs an Apple Developer account |
 | `scripts/build-ios-release.sh` | **deleted** — same |
 | `app/build.gradle.kts` | fork versionName (`4.0.17-md3.1`) and bumped vCode (`760`) |
-| `plain-common/src/commonMain/.../ui/theme/DynamicColor.kt` | `expect` bridge |
-| `plain-common/src/androidMain/.../ui/theme/DynamicColor.android.kt` | Android `actual` (`dynamicLight/DarkColorScheme`) |
-| `plain-common/src/iosMain/.../ui/theme/DynamicColor.ios.kt` | iOS `actual` stub |
-| `plain-common/src/commonMain/.../ui/theme/Theme.kt` | applies the dynamic scheme (and AMOLED black with dynamic accents) |
-| `plain-common/src/commonMain/.../ui/theme/ThemeLocals.kt` | `LocalDynamicColor` |
-| `shared/src/commonMain/.../platform/DynamicColorPreference.kt` | fork-only preference state (`StateFlow`) |
-| `shared/src/androidMain/.../platform/DynamicColorPreference.android.kt` | `SharedPreferences` storage |
-| `shared/src/iosMain/.../platform/DynamicColorPreference.ios.kt` | iOS stub |
-| `shared/src/commonMain/.../ui/app/AppContent.kt` | passes dynamic-color state to `AppTheme` |
-| `shared/src/androidMain/.../ShareActivity.kt` | same for the share sheet |
-| `shared/src/commonMain/.../ui/settings/DarkThemePage.kt` | the toggle in *Settings → Dark theme* |
+| `plain-common/src/commonMain/.../ui/theme/DynamicColor.kt` | `expect` bridge for the platform dynamic scheme |
+| `plain-common/src/androidMain/.../ui/theme/DynamicColor.android.kt` | Android `actual`: always dynamic on API 31+, null below |
+| `plain-common/src/iosMain/.../ui/theme/DynamicColor.ios.kt` | iOS `actual` stub (always null) |
+| `plain-common/src/commonMain/.../ui/theme/Theme.kt` | MD3-only scheme resolution, AMOLED black overrides, fixed `success`/`warning` extensions, content masks |
+| `plain-common/src/commonMain/.../ui/theme/ThemeLocals.kt` | `LocalDarkTheme` only |
+| `plain-common/src/commonMain/.../ui/theme/ColorSchemes.kt` | **deleted** — no custom brand palette |
+| `plain-common/src/commonMain/.../ui/**`, `shared/src/commonMain/.../ui/**` | components migrated from removed custom color tokens to Material 3 roles/defaults; `PToast`, `MarkdownTheme`, search highlight, playlist cover fallback, navigation, notifications and Pomodoro cleaned up |
+| `shared/src/commonMain/.../ui/audio/components/AudioHomeGradient.kt` | **deleted** — playlist fallback uses `primaryContainer`/`onPrimaryContainer` |
+| `shared/src/commonMain/.../ui/settings/ShowcaseColors.kt` | shows Material 3 roles and the fixed semantic extensions only |
 | `shared/src/commonMain/.../ui/home/UpdateBanner.kt` | fork release URL |
 | `shared/src/androidMain/.../platform/system/SystemProperties.android.kt` | fork `StartupUpdateSource` URL |
-| `shared/src/commonMain/composeResources/values*/strings_settings.xml` | toggle label in all 18 locales |
+| `shared/src/androidMain/.../ui/platform/notifications/NotificationHelper.kt` | notification accent uses system accent (API 31+) or baseline primary |
+| `shared/src/androidMain/.../ui/platform/media/Pomodoro.android.kt` | same notification accent |
+| `app/src/main/res/values/colors.xml`, `values-night/colors.xml`, `shared/src/androidMain/res/values*/colors.xml` | pre-API 31 splash/launcher/chrome colors aligned to the M3 baseline |
 | `app/src/main/res/values-v31/colors.xml` | dynamic colour resource overlay |
 | `app/src/main/res/values-v31/themes.xml` | dynamic splash / window background |
 | `app/src/main/res/values-night-v31/colors.xml` | dynamic colour resource overlay |
 | `app/src/main/res/values-night-v31/themes.xml` | dynamic splash / window background |
 
-`plain-common` is otherwise untouched outside its theme files; signing and
-flavours in `app/build.gradle.kts` are inherited verbatim. Only the two version
-lines are forked.
+Signing and flavours in `app/build.gradle.kts` are inherited verbatim. Only the
+two version lines are forked. The remaining UI edits are token migrations from
+the removed custom palette to standard Material 3 roles, not new features.
 
 ### Conflict hotspots
 
@@ -180,20 +189,18 @@ the fork edits it. Check these first on a sync:
 
 | File | Risk |
 |---|---|
-| `README.md` | neutralised by the merge driver (see above) |
-| `shared/src/commonMain/composeResources/values*/strings_settings.xml` | **high** — every upstream string change can shift the context around the insert |
+| `README.md`, `README.zh-CN.md` | neutralised by the merge driver (see above) |
 | `plain-common/.../ui/theme/Theme.kt` | **high** — upstream evolves the palette and `AppTheme` signature |
-| `shared/.../ui/settings/DarkThemePage.kt` | medium — hot settings screen; keep the toggle as an `item` in the column |
-| `shared/.../platform/DynamicColorPreference.*` | low — new files, only the fork has them |
-| `plain-common/.../ui/theme/DynamicColor.*` | low — new files, only the fork has them |
+| `shared/src/commonMain/.../ui/**`, `plain-common/src/commonMain/.../ui/**` | **medium/high** — token migration touches many UI files |
+| `plain-common/.../ui/theme/DynamicColor.*` | low — fork-only scheme bridge; keep Android/iOS `actual`s in sync |
 | `values-v31*/` | low — small resource overlays |
 
 When a conflict lands, these are the things that break silently:
 
-- `Theme.kt` — dropping the dynamic scheme call compiles fine but the feature dies
+- `Theme.kt` — dropping the dynamic scheme call compiles fine but the Material You behavior dies
 - `DynamicColor*.kt` — `expect`/`actual` mismatch is a compile error, so this one is loud
-- `strings_settings*.xml` — a dropped string resource shows up as a raw key at runtime; keep all locales in sync
-- `DynamicColorPreference.kt` — a dropped state update leaves the toggle stuck until restart
+- `Theme.kt` / `ColorSchemes.kt` — reintroducing a custom palette would silently bypass Material 3 roles; `ColorSchemes.kt` must stay deleted
+- `strings_settings*.xml` — keep all 18 locales aligned; the fork no longer adds dynamic-color strings
 
 ## Releasing
 
@@ -357,8 +364,7 @@ kept, not cut, because deleting it makes this fork *harder* to maintain:
 
 - The fork touches **none** of the four Gradle files that declare iOS targets.
 - Upstream keeps iOS alive, so keeping it means those fixes arrive for free and
-  the `DynamicColor.ios.kt` / `DynamicColorPreference.ios.kt` stubs stay aligned
-  with the Android side.
+  the `DynamicColor.ios.kt` stub stays aligned with the Android side.
 - `plain-common` publishes iOS klibs and declares them in its Gradle module
   metadata. Dropping the targets breaks resolution for anyone consuming the
   artifact and leaves stale binaries under `maven/`.

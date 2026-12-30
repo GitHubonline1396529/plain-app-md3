@@ -18,7 +18,6 @@ import com.ismartcoding.plain.ui.components.ButtonSize
 import com.ismartcoding.plain.i18n.*
 import com.ismartcoding.plain.ui.base.PFilledButton
 import com.ismartcoding.plain.ui.base.PTextButton
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -35,7 +34,6 @@ fun ChannelDeliveryStatusDialog(
 
     AlertDialog(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         onDismissRequest = onDismiss,
         title = {
             Column {

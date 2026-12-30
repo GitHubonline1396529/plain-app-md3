@@ -24,8 +24,6 @@ import androidx.compose.ui.unit.dp
 import com.ismartcoding.plain.lib.extensions.formatBytes
 import com.ismartcoding.plain.ui.base.HorizontalSpace
 import com.ismartcoding.plain.ui.base.VerticalSpace
-import com.ismartcoding.plain.ui.theme.cardBackgroundActive
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 import com.ismartcoding.plain.ui.theme.listItemSubtitle
 import com.ismartcoding.plain.ui.theme.listItemTitle
 import com.ismartcoding.plain.ui.resources.Res as UiRes
@@ -45,8 +43,8 @@ fun MediaFolderListItem(
             .padding(vertical = 4.dp, horizontal = 8.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(
-                if (isSelected) MaterialTheme.colorScheme.cardBackgroundActive
-                else MaterialTheme.colorScheme.cardBackgroundNormal
+                if (isSelected) MaterialTheme.colorScheme.surfaceContainerHighest
+                else MaterialTheme.colorScheme.surfaceContainerLow
             )
             .clickable { onClick() }
     ) {

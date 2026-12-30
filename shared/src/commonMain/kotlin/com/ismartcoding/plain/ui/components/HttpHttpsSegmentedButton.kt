@@ -13,11 +13,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 
 @Composable
 fun HttpHttpsSegmentedButton(isHttps: Boolean, onSelect: (Boolean) -> Unit) {
-    val trackColor = MaterialTheme.colorScheme.cardBackgroundNormal
+    val trackColor = MaterialTheme.colorScheme.surfaceContainerLow
     val selectedColor = MaterialTheme.colorScheme.primary
     val unselectedText = MaterialTheme.colorScheme.onSurfaceVariant
     val selectedText = MaterialTheme.colorScheme.onPrimary

@@ -41,7 +41,6 @@ import com.ismartcoding.plain.ui.base.NoDataColumn
 import com.ismartcoding.plain.ui.base.PIcon
 import com.ismartcoding.plain.ui.base.POutlinedButton
 import com.ismartcoding.plain.ui.media.viewer.previewer.TransformItemState
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.painterResource
 import com.ismartcoding.plain.ui.resources.Res as UiRes
@@ -282,7 +281,7 @@ private fun EmptyResults(
                 .padding(top = 48.dp)
                 .size(88.dp)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.cardBackgroundNormal),
+                .background(MaterialTheme.colorScheme.surfaceContainerLow),
             contentAlignment = Alignment.Center,
         ) {
             PIcon(

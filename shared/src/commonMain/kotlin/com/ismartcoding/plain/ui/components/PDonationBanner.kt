@@ -24,7 +24,6 @@ import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.Image
 import com.ismartcoding.plain.ui.components.ButtonSize
 import com.ismartcoding.plain.ui.i18n.LocaleHelper
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.rocket as ui_drawable_rocket
 
@@ -62,7 +61,6 @@ fun PDonationBanner(
 @Composable
 private fun WeChatDonateDialog(onDismiss: () -> Unit) {
     AlertDialog(
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         onDismissRequest = onDismiss,
         title = { Text("微信赞赏") },
         text = {

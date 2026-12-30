@@ -21,7 +21,6 @@ import com.ismartcoding.plain.ui.components.ButtonSize
 import com.ismartcoding.plain.ui.base.PFilledButton
 import com.ismartcoding.plain.ui.base.VerticalSpace
 import com.ismartcoding.plain.ui.feeds.FeedsViewModel
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.square_pen as ui_drawable_square_pen
 
@@ -30,7 +29,6 @@ fun EditFeedDialog(feedsVM: FeedsViewModel) {
     if (feedsVM.showEditDialog.value) {
         val focusManager = LocalFocusManager.current
         AlertDialog(
-            containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
             onDismissRequest = {
                 feedsVM.showEditDialog.value = false
             },

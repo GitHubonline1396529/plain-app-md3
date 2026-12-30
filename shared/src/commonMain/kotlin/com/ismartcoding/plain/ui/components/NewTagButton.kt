@@ -16,7 +16,6 @@ import androidx.compose.ui.draw.clip
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.unit.dp
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.plus as ui_drawable_plus
 
@@ -27,7 +26,7 @@ fun NewTagButton(click: () -> Unit) {
             .padding(top = 8.dp)
             .size(32.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.cardBackgroundNormal)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .clickable { click() },
         contentAlignment = Alignment.Center,
     ) {

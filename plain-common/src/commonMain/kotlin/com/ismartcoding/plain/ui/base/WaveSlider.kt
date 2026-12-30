@@ -18,7 +18,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.unit.dp
-import com.ismartcoding.plain.ui.theme.waveInactiveColor
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.unit.LayoutDirection
 import kotlin.math.PI
@@ -32,7 +31,7 @@ fun WaveSlider(
     onValueChangeFinished: (() -> Unit)? = null,
     colors: WaveSliderColors = WaveSliderColors(
         activeColor = MaterialTheme.colorScheme.primary,
-        inactiveColor = MaterialTheme.colorScheme.waveInactiveColor,
+        inactiveColor = MaterialTheme.colorScheme.outlineVariant,
         thumbColor = MaterialTheme.colorScheme.primary
     ),
     waveOptions: WaveOptions = WaveOptions(),

@@ -14,16 +14,12 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationDrawerItem
-import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.PermanentDrawerSheet
 import androidx.compose.material3.PermanentNavigationDrawer
 import androidx.compose.material3.Text
 import androidx.compose.material3.WideNavigationRail
-import androidx.compose.material3.WideNavigationRailDefaults
 import androidx.compose.material3.WideNavigationRailItem
-import androidx.compose.material3.WideNavigationRailItemDefaults
 import androidx.compose.material3.WideNavigationRailValue
 import androidx.compose.material3.rememberWideNavigationRailState
 import androidx.compose.runtime.Composable
@@ -38,7 +34,6 @@ import com.ismartcoding.plain.ui.resources.message_circle as ui_drawable_message
 import com.ismartcoding.plain.ui.resources.search as ui_drawable_search
 import com.ismartcoding.plain.i18n.tools
 import com.ismartcoding.plain.ui.base.PScaffold
-import com.ismartcoding.plain.ui.theme.primaryPill
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
@@ -132,9 +127,6 @@ fun MainNavScaffold(
 private fun MainNavRail(selectedIndex: Int, onTabSelected: (Int) -> Unit) {
     WideNavigationRail(
         state = rememberWideNavigationRailState(WideNavigationRailValue.Expanded),
-        colors = WideNavigationRailDefaults.colors(
-            containerColor = MaterialTheme.colorScheme.background,
-        ),
     ) {
         mainNavItems.forEach { item ->
             WideNavigationRailItem(
@@ -143,11 +135,6 @@ private fun MainNavRail(selectedIndex: Int, onTabSelected: (Int) -> Unit) {
                 icon = { Icon(painterResource(item.icon), contentDescription = null) },
                 label = { Text(stringResource(item.label)) },
                 railExpanded = true,
-                colors = WideNavigationRailItemDefaults.colors(
-                    selectedIconColor = MaterialTheme.colorScheme.primary,
-                    selectedTextColor = MaterialTheme.colorScheme.primary,
-                    selectedIndicatorColor = MaterialTheme.colorScheme.primaryPill,
-                ),
             )
         }
     }
@@ -155,7 +142,7 @@ private fun MainNavRail(selectedIndex: Int, onTabSelected: (Int) -> Unit) {
 
 @Composable
 private fun MainNavDrawerContent(selectedIndex: Int, onTabSelected: (Int) -> Unit) {
-    PermanentDrawerSheet(drawerContainerColor = MaterialTheme.colorScheme.background) {
+    PermanentDrawerSheet {
         Spacer(Modifier.height(16.dp))
         mainNavItems.forEach { item ->
             NavigationDrawerItem(
@@ -163,11 +150,6 @@ private fun MainNavDrawerContent(selectedIndex: Int, onTabSelected: (Int) -> Uni
                 selected = selectedIndex == item.index,
                 onClick = { onTabSelected(item.index) },
                 icon = { Icon(painterResource(item.icon), contentDescription = null) },
-                colors = NavigationDrawerItemDefaults.colors(
-                    selectedIconColor = MaterialTheme.colorScheme.primary,
-                    selectedTextColor = MaterialTheme.colorScheme.primary,
-                    selectedContainerColor = MaterialTheme.colorScheme.primaryPill,
-                ),
             )
         }
     }

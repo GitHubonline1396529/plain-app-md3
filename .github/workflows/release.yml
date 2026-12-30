@@ -262,8 +262,9 @@ jobs:
               echo '### About this fork'
               echo
               echo 'Builds of [`plainhub/plain-app`](https://github.com/plainhub/plain-app)'
-              echo 'with one change: Material You dynamic color on Android 12+, toggleable in'
-              echo '*Settings → Dark theme*. Everything else is inherited from upstream.'
+              echo 'with an MD3-only color system: Material Design 3 everywhere, automatic'
+              echo 'Material You dynamic color on Android 12+, and stock Material 3 baseline'
+              echo 'colors elsewhere. Everything else is inherited from upstream.'
             else
               echo "Could not resolve changelog base \`$BASE\`; showing the last 40 commits."
               echo

@@ -23,7 +23,6 @@ import com.ismartcoding.plain.i18n.*
 import com.ismartcoding.plain.ui.base.PIcon
 import com.ismartcoding.plain.ui.components.PIconButton
 import com.ismartcoding.plain.ui.components.NavigationBackIcon
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import com.ismartcoding.plain.ui.resources.Res as UiRes
@@ -51,7 +50,7 @@ internal fun GlobalSearchTopBar(
     }
     val hint = if (domainScope == null) stringResource(Res.string.global_search_hint)
     else stringResource(Res.string.search_in_domain, stringResource(domainScope.labelRes))
-    val colors = SearchBarDefaults.colors(containerColor = MaterialTheme.colorScheme.cardBackgroundNormal)
+    val colors = SearchBarDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
 
     SearchBar(
         modifier = Modifier

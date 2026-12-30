@@ -60,8 +60,6 @@
     <string name="style">スタイル</string>
     <string name="use_device_language">デバイスの言語を使用</string>
     <string name="amoled_dark_theme">AMOLEDダークテーマ</string>
-    <string name="dynamic_color">ダイナミックカラー</string>
-    <string name="dynamic_color_desc">壁紙の色を使用します（Material You）。Android 12 以降のみ。</string>
     <string name="pdf_follow_dark_theme">PDF ダークテーマに従う</string>
     <string name="pdf_follow_dark_theme_desc">現在のダークテーマを PDF ページに適用します。オフにすると、PDF が元の色で表示されます。</string>
     <string name="customize_features">機能をカスタマイズ</string>

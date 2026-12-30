@@ -7,7 +7,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 
 /** Marks every case-insensitive occurrence of [query] in [text] bold on a highlight background. */
-fun highlightQuery(text: String, query: String, highlight: Color): AnnotatedString {
+fun highlightQuery(text: String, query: String, highlight: Color, highlightContent: Color): AnnotatedString {
     if (text.isEmpty() || query.isEmpty()) return AnnotatedString(text)
     val lower = text.lowercase()
     val ql = query.lowercase()
@@ -22,7 +22,7 @@ fun highlightQuery(text: String, query: String, highlight: Color): AnnotatedStri
             append(text.substring(i, hit))
             val end = hit + ql.length
             addStyle(
-                SpanStyle(fontWeight = FontWeight.Bold, background = highlight),
+                SpanStyle(fontWeight = FontWeight.Bold, color = highlightContent, background = highlight),
                 this.length,
                 this.length + (end - hit),
             )

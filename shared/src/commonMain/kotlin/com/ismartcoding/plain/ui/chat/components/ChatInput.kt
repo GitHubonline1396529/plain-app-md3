@@ -57,7 +57,6 @@ import com.ismartcoding.plain.ui.media.viewer.PreviewItem
 import com.ismartcoding.plain.ui.media.viewer.previewer.MediaPreviewerState
 import com.ismartcoding.plain.ui.base.PIcon
 import com.ismartcoding.plain.ui.base.PTextField
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 import com.ismartcoding.plain.ui.resources.x as ui_drawable_x
 import com.ismartcoding.plain.features.files.PickFileTag
 import com.ismartcoding.plain.features.files.PickFileType
@@ -95,7 +94,7 @@ fun ChatInput(
             Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                 .fillMaxWidth()
                 .clip(MaterialTheme.shapes.medium)
-                .background(MaterialTheme.colorScheme.cardBackgroundNormal)
+                .background(MaterialTheme.colorScheme.surfaceContainerLow)
                 .border(1.dp, MaterialTheme.colorScheme.primary, MaterialTheme.shapes.medium),
         ) {
             if (attachments.isNotEmpty()) {

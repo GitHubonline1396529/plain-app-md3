@@ -8,8 +8,7 @@ import androidx.compose.ui.unit.dp
 import com.ismartcoding.plain.i18n.Res
 import com.ismartcoding.plain.i18n.clients_online
 import com.ismartcoding.plain.ui.base.StatusIndicator
-import com.ismartcoding.plain.ui.theme.greenDot
-import com.ismartcoding.plain.ui.theme.greenText
+import com.ismartcoding.plain.ui.theme.success
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -19,8 +18,8 @@ fun OnlineSessionsIndicator(count: Int, onClick: () -> Unit, modifier: Modifier 
         onClick = onClick,
         modifier = modifier,
         pillColor = Color.Transparent,
-        dotColor = MaterialTheme.colorScheme.greenDot,
-        textColor = MaterialTheme.colorScheme.greenText,
+        dotColor = MaterialTheme.colorScheme.success,
+        textColor = MaterialTheme.colorScheme.success,
         animationEnabled = false,
         contentPaddingHorizontal = 0.dp,
         contentPaddingVertical = 8.dp,

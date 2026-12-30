@@ -22,7 +22,6 @@ import com.ismartcoding.plain.ui.base.PDialogTips
 import com.ismartcoding.plain.ui.base.PFilledButton
 import com.ismartcoding.plain.ui.base.VerticalSpace
 import com.ismartcoding.plain.ui.feeds.FeedsViewModel
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import com.ismartcoding.plain.ui.base.PListItem
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.rss as ui_drawable_rss
@@ -32,7 +31,6 @@ fun AddFeedDialog(feedsVM: FeedsViewModel) {
     if (feedsVM.showAddDialog.value) {
         val focusManager = LocalFocusManager.current
         AlertDialog(
-            containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
             onDismissRequest = {
                 feedsVM.showAddDialog.value = false
             },

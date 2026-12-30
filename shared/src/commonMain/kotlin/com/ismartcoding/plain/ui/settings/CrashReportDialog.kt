@@ -26,7 +26,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import com.ismartcoding.plain.ui.base.PFilledButton
 import com.ismartcoding.plain.ui.navigation.navigateTextFile
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 
 @Composable
 fun CrashReportDialog(
@@ -37,7 +36,6 @@ fun CrashReportDialog(
     val scope = rememberCoroutineScope()
     var saving by remember { mutableStateOf(false) }
     AlertDialog(
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.crash_report_title)) },
         text = {

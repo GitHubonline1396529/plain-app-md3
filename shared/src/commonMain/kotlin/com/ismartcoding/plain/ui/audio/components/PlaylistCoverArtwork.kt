@@ -15,9 +15,13 @@ import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.music2 as ui_drawable_music2
 
 @Composable
-fun PlaylistCoverArtwork(gradientIndex: Int, modifier: Modifier = Modifier, iconSize: Int = 28) {
+fun PlaylistCoverArtwork(
+    @Suppress("UNUSED_PARAMETER") gradientIndex: Int,
+    modifier: Modifier = Modifier,
+    iconSize: Int = 28,
+) {
     Box(
-        modifier = modifier.background(audioHomeGradientAt(gradientIndex)),
+        modifier = modifier.background(MaterialTheme.colorScheme.primaryContainer),
         contentAlignment = Alignment.Center,
     ) {
         Icon(

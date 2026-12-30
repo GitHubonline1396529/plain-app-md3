@@ -55,8 +55,8 @@ fun AudioPlayerBarCard(
     onClickQueue: () -> Unit,
     onPlayPause: () -> Unit,
 ) {
-    // Dark list items use cardBackgroundNormal (#2C2C2E) which equals surfaceVariant,
-    // so lift the bar to surfaceContainerHighest to keep it visually apart.
+    // Dark list items use surfaceContainerLow; lift the bar to
+    // surfaceContainerHighest so it stays visually distinct.
     val isDark = DarkTheme.isDarkTheme(Prefs.darkTheme.collectAsStateValue())
     val containerColor =
         if (isDark) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceVariant

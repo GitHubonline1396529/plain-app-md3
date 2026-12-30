@@ -17,7 +17,6 @@ import com.ismartcoding.plain.models.Peer
 import com.ismartcoding.plain.ui.media.viewer.previewer.MediaPreviewerState
 import com.ismartcoding.plain.ui.audio.AudioQueueViewModel
 import com.ismartcoding.plain.ui.chat.VChat
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 
 @Composable
 fun ChatFiles(
@@ -35,7 +34,7 @@ fun ChatFiles(
     Column(
         Modifier
             .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.cardBackgroundNormal)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
     ) {
         fileItems.forEachIndexed { index, item ->
             ChatFileItem(

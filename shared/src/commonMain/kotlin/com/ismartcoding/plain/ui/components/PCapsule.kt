@@ -6,7 +6,6 @@ import com.ismartcoding.plain.ui.base.PSheetActionCard
 import com.ismartcoding.plain.ui.base.VerticalSpace
 
 import com.ismartcoding.plain.i18n.*
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -50,7 +49,7 @@ fun PCapsuleMoreClose(
     val shape = RoundedCornerShape(percent = 50)
     Row(
         modifier = Modifier.height(36.dp)
-            .background(MaterialTheme.colorScheme.cardBackgroundNormal, shape),
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, shape),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(

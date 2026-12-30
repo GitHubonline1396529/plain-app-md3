@@ -33,8 +33,7 @@ import com.ismartcoding.plain.models.DownloadFailure
 import com.ismartcoding.plain.i18n.*
 import com.ismartcoding.plain.lib.extensions.formatBytes
 import com.ismartcoding.plain.ui.components.PIconButton
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
-import com.ismartcoding.plain.ui.theme.green
+import com.ismartcoding.plain.ui.theme.success
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -66,7 +65,7 @@ fun DownloadBatchCard(
     Surface(
         modifier = modifier.fillMaxWidth().padding(bottom = 8.dp),
         shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.cardBackgroundNormal,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Column(modifier = Modifier.listItemPadding(12.dp, 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -162,7 +161,7 @@ fun DownloadBatchCard(
             }
 
             if (task.status == DownloadStatus.COMPLETED) {
-                StatusLine(doneLine(task), color = MaterialTheme.colorScheme.green)
+                StatusLine(doneLine(task), color = MaterialTheme.colorScheme.success)
             }
             if (task.status == DownloadStatus.CANCELED && task.doneFiles > 0) {
                 StatusLine(
@@ -204,7 +203,7 @@ private fun StatusChip(status: DownloadStatus, modifier: Modifier = Modifier) {
     val (labelRes, container, content) = when (status) {
         DownloadStatus.DOWNLOADING, DownloadStatus.PACKING -> Triple(Res.string.in_progress, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
         DownloadStatus.PENDING -> Triple(Res.string.queued, MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant)
-        DownloadStatus.COMPLETED -> Triple(Res.string.completed, MaterialTheme.colorScheme.green.copy(alpha = 0.12f), MaterialTheme.colorScheme.green)
+        DownloadStatus.COMPLETED -> Triple(Res.string.completed, MaterialTheme.colorScheme.success.copy(alpha = 0.12f), MaterialTheme.colorScheme.success)
         DownloadStatus.PARTIAL -> Triple(Res.string.partial_failure, MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer)
         DownloadStatus.FAILED -> Triple(Res.string.failed, MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer)
         DownloadStatus.CANCELED -> Triple(Res.string.canceled, MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant)

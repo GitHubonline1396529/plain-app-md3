@@ -53,7 +53,7 @@ import com.ismartcoding.plain.ui.resources.tune as ui_drawable_tune
 import com.ismartcoding.plain.ui.resources.square_arrow_out_up_right as ui_drawable_square_arrow_out_up_right
 import com.ismartcoding.plain.ui.resources.more_horiz as ui_drawable_more_horiz
 import com.ismartcoding.plain.ui.theme.PlainTheme
-import com.ismartcoding.plain.ui.theme.greenText
+import com.ismartcoding.plain.ui.theme.success
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -168,8 +168,8 @@ fun ToolsPage(
                                 text = if (deviceName.isNotEmpty()) stringResource(Res.string.casting_to, deviceName) else stringResource(Res.string.casting),
                                 onClick = { navController.navigate(Routing.CastSession) },
                                 pillColor = Color.Transparent,
-                                dotColor = MaterialTheme.colorScheme.greenText,
-                                textColor = MaterialTheme.colorScheme.greenText,
+                                dotColor = MaterialTheme.colorScheme.success,
+                                textColor = MaterialTheme.colorScheme.success,
                                 contentPaddingHorizontal = 0.dp,
                                 contentPaddingVertical = 8.dp,
                                 textStartPadding = 8.dp,

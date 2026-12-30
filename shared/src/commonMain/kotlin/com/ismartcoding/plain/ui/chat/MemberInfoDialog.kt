@@ -25,7 +25,6 @@ import com.ismartcoding.plain.ui.base.PListItem
 import com.ismartcoding.plain.ui.base.PTextButton
 import com.ismartcoding.plain.ui.chat.ChannelViewModel
 import com.ismartcoding.plain.ui.chat.components.PeerMember
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -38,7 +37,6 @@ internal fun MemberInfoDialog(
 ) {
     val peer = requireNotNull(peerMember.peer)
     AlertDialog(
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         onDismissRequest = onDismiss,
         confirmButton = {
             PTextButton(

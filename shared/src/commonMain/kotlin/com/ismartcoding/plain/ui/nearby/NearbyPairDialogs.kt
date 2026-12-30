@@ -28,7 +28,6 @@ import com.ismartcoding.plain.ui.components.RadioDialogOption
 import com.ismartcoding.plain.ui.components.RequestVerificationCodeCard
 import com.ismartcoding.plain.ui.components.TapPhone
 import com.ismartcoding.plain.ui.components.TextFieldDialog
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -75,7 +74,6 @@ internal fun NearbyPairChallenge(attempt: NearbyPairingAttempt, state: PairingVi
             val dismiss = { if (waitingCode != null) NearbyViewModel.closePairingCode(state) else cancel() }
             AlertDialog(
                 onDismissRequest = dismiss,
-                containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
                 title = {
                     Text(if (waitingCode != null) stringResource(Res.string.pair_with_device, device.name) else stringResource(Res.string.pair_device))
                 },

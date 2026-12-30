@@ -36,7 +36,6 @@ import com.ismartcoding.plain.i18n.*
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import com.ismartcoding.plain.ui.theme.green
 internal val DemoLoginBg = Color(0xFFFBF8FF)
 private val DemoLoginCard = Color(0xFFE2E0F7)
 private val DemoLoginPrimary = Color(0xFF4F5F9E)

@@ -19,7 +19,6 @@ import com.ismartcoding.plain.ui.base.*
 import com.ismartcoding.plain.ui.components.ButtonSize
 import com.ismartcoding.plain.ui.navigation.PBackHandler
 import com.ismartcoding.plain.ui.navigation.Routing
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -73,7 +72,7 @@ fun OnboardingPage(navController: NavHostController) {
                         VerticalSpace(16.dp)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             listOf(Res.string.onboarding_badge_no_account, Res.string.onboarding_badge_no_ads).forEach {
-                                Text(stringResource(it), Modifier.background(MaterialTheme.colorScheme.cardBackgroundNormal,
+                                Text(stringResource(it), Modifier.background(MaterialTheme.colorScheme.surfaceContainerLow,
                                     MaterialTheme.shapes.small).padding(horizontal = 8.dp, vertical = 4.dp),
                                     style = MaterialTheme.typography.bodyMedium)
                             }

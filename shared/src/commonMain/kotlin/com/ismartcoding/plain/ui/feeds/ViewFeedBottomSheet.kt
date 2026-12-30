@@ -43,7 +43,7 @@ import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.list_checks as ui_drawable_list_checks
 import com.ismartcoding.plain.ui.resources.square_pen as ui_drawable_square_pen
 import com.ismartcoding.plain.ui.theme.PlainTheme
-import com.ismartcoding.plain.ui.theme.green
+import com.ismartcoding.plain.ui.theme.success
 import com.ismartcoding.plain.ui.theme.listItemValue
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -106,7 +106,7 @@ fun ViewFeedBottomSheet(
                     text = if (reason != null) stringResource(Res.string.feeds_sync_failed_with_reason, reason)
                     else stringResource(Res.string.feeds_sync_success),
                     style = MaterialTheme.typography.listItemValue(),
-                    color = if (reason != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.green,
+                    color = if (reason != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.success,
                 )
             })
         }

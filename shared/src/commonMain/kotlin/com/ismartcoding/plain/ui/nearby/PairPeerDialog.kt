@@ -7,7 +7,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import com.ismartcoding.plain.ui.base.PTextButton
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -102,7 +101,6 @@ internal fun PairPeerDialog(
     AlertDialog(
         modifier = Modifier.testTag("nearby-pair-dialog"),
         onDismissRequest = onDismiss,
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         title = { Text(stringResource(when {
             expired -> Res.string.pairing_expired
             phase == PairingStep.SUCCEEDED -> Res.string.paired

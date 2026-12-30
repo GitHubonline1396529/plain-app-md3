@@ -4,7 +4,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
-import com.ismartcoding.plain.ui.theme.greenDot
+import com.ismartcoding.plain.ui.theme.onSuccessContainer
+import com.ismartcoding.plain.ui.theme.successContainer
 
 
 enum class BadgeType {
@@ -23,7 +24,7 @@ enum class BadgeType {
         WARN -> MaterialTheme.colorScheme.tertiaryContainer
         DANGER -> MaterialTheme.colorScheme.errorContainer
         INFO -> MaterialTheme.colorScheme.primaryContainer
-        SUCCESS -> MaterialTheme.colorScheme.greenDot
+        SUCCESS -> MaterialTheme.colorScheme.successContainer
     }
 
     @Composable
@@ -34,6 +35,6 @@ enum class BadgeType {
         WARN -> MaterialTheme.colorScheme.onTertiaryContainer
         DANGER -> MaterialTheme.colorScheme.onErrorContainer
         INFO -> MaterialTheme.colorScheme.onPrimaryContainer
-        SUCCESS -> Color.White
+        SUCCESS -> MaterialTheme.colorScheme.onSuccessContainer
     }
 }

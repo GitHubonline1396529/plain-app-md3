@@ -23,7 +23,6 @@ import com.ismartcoding.plain.ui.components.PSelectionChip
 import com.ismartcoding.plain.ui.base.PTextButton
 import com.ismartcoding.plain.ui.components.NewTagButton
 import com.ismartcoding.plain.ui.components.TagNameDialog
-import com.ismartcoding.plain.ui.theme.dialogSheetBackground
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -39,7 +38,6 @@ fun BatchSelectTagsDialog(
     val tagIds = remember { mutableStateListOf<String>() }
 
     AlertDialog(
-        containerColor = MaterialTheme.colorScheme.dialogSheetBackground,
         onDismissRequest = {
             onDismiss()
         },

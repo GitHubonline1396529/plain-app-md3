@@ -48,7 +48,6 @@ import com.ismartcoding.plain.ui.editor.markdown.MdEditorViewModel
 import com.ismartcoding.plain.ui.editor.markdown.MdToolbarCategory
 import com.ismartcoding.plain.ui.editor.markdown.MdToolbarItem
 import com.ismartcoding.plain.ui.editor.markdown.mdToolbarCategories
-import com.ismartcoding.plain.ui.theme.cardBackgroundNormal
 import com.ismartcoding.plain.ui.theme.checkColorHex
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.circle_help as ui_drawable_circle_help
@@ -83,7 +82,7 @@ fun MdEditorBottomAppBar(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.cardBackgroundNormal)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .navigationBarsPadding()
     ) {
         // sub toolbar: icon-over-caption items of the active category, no animation

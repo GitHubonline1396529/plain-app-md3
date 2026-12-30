@@ -43,12 +43,12 @@ fun ReorderableCollectionItemScope.AudioQueueItemRow(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)
             .clip(RoundedCornerShape(12.dp))
             .clickable { audioJustPlayWithPermissionCheck(audio, audioQueueVM.source) },
-        colors = CardDefaults.cardColors(containerColor = if (isPlaying) MaterialTheme.colorScheme.cardBackgroundActive else MaterialTheme.colorScheme.cardBackgroundNormal),
+        colors = CardDefaults.cardColors(containerColor = if (isPlaying) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Row(modifier = Modifier.fillMaxWidth().listItemPadding(12.dp, 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier.size(36.dp).clip(CircleShape)
-                    .background(if (isPlaying) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.circleBackground)
+                    .background(if (isPlaying) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest)
                     .then(if (canReorder) Modifier.draggableHandle() else Modifier),
                 contentAlignment = Alignment.Center
             ) {

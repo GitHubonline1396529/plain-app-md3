@@ -22,10 +22,7 @@ import androidx.compose.ui.semantics.Role
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import com.ismartcoding.plain.platform.dynamicColorEnabledFlow
-import com.ismartcoding.plain.platform.setDynamicColorEnabled
 import com.ismartcoding.plain.ui.theme.DarkTheme
-import com.ismartcoding.plain.ui.theme.isDynamicColorAvailable
 import com.ismartcoding.plain.ui.base.BottomSpace
 import com.ismartcoding.plain.ui.base.PCard
 import com.ismartcoding.plain.ui.base.PListItem
@@ -41,8 +38,6 @@ import kotlinx.coroutines.launch
 fun DarkThemePage(navController: NavHostController) {
     val darkTheme = Prefs.darkTheme.collectAsStateValue()
     val amoledDarkTheme = Prefs.amoledDarkTheme.collectAsStateValue()
-    val dynamicColor = dynamicColorEnabledFlow.collectAsStateValue()
-    val dynamicColorAvailable = isDynamicColorAvailable()
     val pdfFollowDarkTheme = Prefs.pdfFollowDarkTheme.collectAsStateValue()
     val scope = rememberCoroutineScope()
 
@@ -70,24 +65,6 @@ fun DarkThemePage(navController: NavHostController) {
                                 title = it.getText(),
                             ) {
                                 RadioButton(selected = it == darkTheme, onClick = null)
-                            }
-                        }
-                    }
-                }
-                if (dynamicColorAvailable) {
-                    item {
-                        VerticalSpace(dp = 16.dp)
-                        PCard(modifier = Modifier.padding(horizontal = PlainTheme.PAGE_HORIZONTAL_MARGIN)) {
-                            PListItem(
-                                modifier = Modifier.clickable {
-                                    setDynamicColorEnabled(!dynamicColor)
-                                },
-                                title = stringResource(Res.string.dynamic_color),
-                                subtitle = stringResource(Res.string.dynamic_color_desc),
-                            ) {
-                                PSwitch(checked = dynamicColor, onCheckedChange = {
-                                    setDynamicColorEnabled(!dynamicColor)
-                                })
                             }
                         }
                     }

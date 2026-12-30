@@ -36,7 +36,7 @@ import com.ismartcoding.plain.lib.UrlHelper
 import com.ismartcoding.plain.i18n.*
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import com.ismartcoding.plain.ui.theme.green
+import com.ismartcoding.plain.ui.theme.success
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.chevron_right as ui_drawable_chevron_right
 import com.ismartcoding.plain.ui.resources.lock as ui_drawable_lock
@@ -57,7 +57,7 @@ fun FaqCertDemo(serverIp: String) {
         DemoBrowserFrame(
             url = "https://" + host,
             icon = if (step >= 2) UiRes.drawable.ui_drawable_lock else UiRes.drawable.ui_drawable_triangle_alert,
-            iconTint = if (step >= 2) MaterialTheme.colorScheme.green else MaterialTheme.colorScheme.error,
+            iconTint = if (step >= 2) MaterialTheme.colorScheme.success else MaterialTheme.colorScheme.error,
         ) {
             if (step >= 2) {
                 DemoLoginPage()

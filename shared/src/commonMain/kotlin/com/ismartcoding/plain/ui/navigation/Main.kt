@@ -35,7 +35,6 @@ import com.ismartcoding.plain.ui.tags.TagsViewModel
 import com.ismartcoding.plain.ui.dlna.DlnaReceiverOverlay
 import com.ismartcoding.plain.ui.audio.player.AudioPlayerPage
 import com.ismartcoding.plain.ui.media.ShortcutMediaPreviewer
-import com.ismartcoding.plain.ui.theme.backgroundNormal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import com.ismartcoding.plain.rust.RustRuntime
@@ -105,7 +104,7 @@ fun Main(
         applySystemBarAppearanceForDarkTheme(useDarkTheme)
     }
 
-    Box(modifier = Modifier.background(MaterialTheme.colorScheme.backgroundNormal)) {
+    Box(modifier = Modifier.background(MaterialTheme.colorScheme.background)) {
         MainNavGraph(navController, audioQueueVM, peerVM, channelVM, noteTagsVM, pomodoroVM, platformPages, batterySettings)
         MainRequestNavigation(navController)
 

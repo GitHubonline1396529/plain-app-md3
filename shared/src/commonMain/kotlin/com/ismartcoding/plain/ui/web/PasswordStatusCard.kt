@@ -23,7 +23,7 @@ import com.ismartcoding.plain.ui.base.PCard
 import com.ismartcoding.plain.ui.base.PFilledButton
 import com.ismartcoding.plain.ui.base.PListItem
 import com.ismartcoding.plain.ui.base.POutlinedButton
-import com.ismartcoding.plain.ui.theme.greenText
+import com.ismartcoding.plain.ui.theme.success
 import com.ismartcoding.plain.ui.resources.Res as UiRes
 import com.ismartcoding.plain.ui.resources.circle_check as ui_drawable_circle_check
 import com.ismartcoding.plain.ui.resources.lock as ui_drawable_lock
@@ -62,7 +62,7 @@ internal fun PasswordStatusCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            val statusColor = if (configured) MaterialTheme.colorScheme.greenText else MaterialTheme.colorScheme.onSurfaceVariant
+            val statusColor = if (configured) MaterialTheme.colorScheme.success else MaterialTheme.colorScheme.onSurfaceVariant
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(
                     painterResource(if (configured) UiRes.drawable.ui_drawable_circle_check else UiRes.drawable.ui_drawable_lock),

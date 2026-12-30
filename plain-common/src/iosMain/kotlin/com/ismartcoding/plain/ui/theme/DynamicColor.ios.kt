@@ -5,5 +5,3 @@ import androidx.compose.runtime.Composable
 
 @Composable
 actual fun rememberDynamicColorScheme(useDarkTheme: Boolean): ColorScheme? = null
-
-actual fun isDynamicColorAvailable(): Boolean = false
